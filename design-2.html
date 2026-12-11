@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAC Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+  :root {
+    --green: #0E6B3A;
+    --green-dark: #0A5530;
+    --green-tint: #E7F2EB;
+    --green-on: #D7EBDF;
+    --ink: #16211B;
+    --muted: #56635B;
+    --line: #E2E6E1;
+    --line-soft: #EEF1ED;
+    --ground: #F5F6F3;
+    --head: #F8F9F7;
+    --white: #FFFFFF;
+    --amber-bg: #FFF7E8;
+    --amber-text: #4A3A16;
+    --amber-link: #7A4E00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--ground); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { color: var(--green-dark); }
+  a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  h1, h2, p { margin: 0; }
+
+  /* Header */
+  .site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+  .site-header .inner { max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px 16px; }
+  .logo { display: flex; align-items: center; min-height: 40px; min-width: 0; flex: 0 1 auto; }
+  .logo img { height: auto; max-height: 34px; width: auto; max-width: 100%; display: block; }
+  .header-end { margin-left: auto; flex-shrink: 0; display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 44px; height: 44px; border-radius: 22px; background: var(--green); color: var(--white); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .avatar:hover { color: var(--white); }
+  /* Notifications */
+  .lang-row { padding: 6px 12px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .lang-row label { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .lang-row select {
+    appearance: none; -webkit-appearance: none; height: 34px; padding: 0 30px 0 10px;
+    border: 1px solid var(--line); border-radius: 8px; background-color: var(--white);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2316211B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 9px center;
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
+  }
+  .lang-row select:hover { border-color: #C9CFC8; }
+  .lang-row select:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .acc-name, .acc-caret { display: none; }
+    .account-menu summary { padding: 0; }
+    .account-menu .avatar { width: 44px; height: 44px; border-radius: 22px; }
+  }
+  .bell { position: relative; }
+  .bell summary { list-style: none; position: relative; width: 44px; height: 44px; border-radius: 22px; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 0.15s ease; }
+  .bell summary::-webkit-details-marker { display: none; }
+  .bell summary:hover, .bell[open] summary { background: var(--ground); }
+  .bell summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .badge { position: absolute; top: 3px; right: 1px; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; border: 2px solid var(--white); background: #C8100F; color: var(--white); font-size: 11px; line-height: 16px; font-weight: 800; text-align: center; }
+  .b1 { display: none; }
+  .bell-panel { position: absolute; z-index: 20; top: 52px; right: 0; width: 320px; padding: 8px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(22, 33, 27, 0.12); display: flex; flex-direction: column; gap: 2px; animation: rise 0.18s ease both; }
+  .bell-head { padding: 8px 12px 10px; margin-bottom: 6px; border-bottom: 1px solid var(--line-soft); font-size: 14px; line-height: 20px; font-weight: 800; }
+  .note { position: relative; padding: 10px 12px 10px 30px; border-radius: 8px; color: var(--ink); display: flex; flex-direction: column; gap: 2px; }
+  .note::before { content: ""; position: absolute; left: 12px; top: 16px; width: 8px; height: 8px; border-radius: 4px; background: #C8100F; }
+  .note:hover { background: var(--head); color: var(--ink); }
+  .note strong { font-size: 15px; line-height: 20px; font-weight: 700; }
+  .note span { font-size: 13px; line-height: 18px; color: var(--muted); }
+  .caught { display: none; padding: 10px 12px 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
+  body:has(#y369562:checked, #n369562:checked) .n369562, body:has(#y361735:checked, #n361735:checked) .n361735 { display: none; }
+  body:has(#y369562:checked, #n369562:checked) .b2, body:has(#y361735:checked, #n361735:checked) .b2 { display: none; }
+  body:has(#y369562:checked, #n369562:checked) .b1, body:has(#y361735:checked, #n361735:checked) .b1 { display: block; }
+  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .b1 { display: none; }
+  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .caught { display: block; }
+  tr:target { box-shadow: inset 3px 0 0 var(--green); }
+
+  .account-menu { position: relative; }
+  .account-menu summary { list-style: none; cursor: pointer; user-select: none; display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; border-radius: 26px; color: var(--ink); transition: background-color 0.15s ease; }
+  .account-menu .avatar { flex: none; width: 40px; height: 40px; border-radius: 20px; }
+  .acc-name { font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+  .acc-caret { flex: none; color: var(--muted); transition: transform 0.2s ease; }
+  .account-menu[open] .acc-caret { transform: rotate(180deg); }
+  .account-menu summary::-webkit-details-marker { display: none; }
+  .account-menu summary:hover, .account-menu[open] summary { background: var(--green-tint); }
+  .account-menu summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .account-panel { position: absolute; z-index: 20; top: 52px; right: 0; width: 240px; padding: 8px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(22, 33, 27, 0.12); display: flex; flex-direction: column; gap: 2px; animation: rise 0.18s ease both; }
+  .account-who { padding: 8px 12px 10px; margin-bottom: 6px; border-bottom: 1px solid var(--line-soft); font-size: 14px; line-height: 20px; }
+  .account-panel a { height: 38px; padding: 0 12px; border-radius: 8px; color: var(--ink); font-size: 15px; font-weight: 600; display: flex; align-items: center; }
+  .account-panel a:hover { background: var(--head); color: var(--ink); }
+  .account-panel a:last-child, .account-panel a:last-child:hover { color: #C4201C; }
+  .account-panel a:last-child:hover { background: #FDECEB; }
+
+  /* Page */
+  main { max-width: 1320px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .primary { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+
+  .greeting { display: flex; flex-direction: column; gap: 4px; }
+  .greeting h1 { font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -0.02em; }
+  .greeting p { font-size: 16px; line-height: 24px; color: var(--muted); }
+
+
+
+
+  /* Side menu */
+  .menu { flex: 0 0 196px; min-width: 0; }
+  .menu-toggle, .menu-backdrop, .menu-head, .acc-open, .menu-lang { display: none; }
+  .menu nav { position: sticky; top: 24px; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .menu .account { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .menu a { height: 36px; padding: 0 12px; border-radius: 10px; color: var(--ink); font-size: 15px; font-weight: 500; display: flex; align-items: center; white-space: nowrap; }
+  .menu a:hover { background: rgba(22, 33, 27, 0.06); color: var(--ink); }
+  .menu a[aria-current="page"] { background: var(--green-tint); color: var(--green-dark); font-weight: 700; }
+  .menu .signout a, .menu .signout a:hover { color: #C4201C; }
+  .menu .signout a:hover { background: #FDECEB; }
+
+  /* Key figures */
+  .kpis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .kpis li { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .kpis .label { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .kpis .figure { font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .kpis .figure small { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+  .kpis .sub { font-size: 13px; line-height: 18px; color: var(--muted); }
+
+  /* Cards */
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 20px; }
+  .card-head { padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-head h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
+  
+  .recent { overflow: hidden; }
+
+  /* Date filter */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters select {
+    appearance: none; -webkit-appearance: none; height: 40px; padding: 0 40px 0 14px;
+    border: 1px solid var(--line); border-radius: 10px; background-color: var(--white);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2316211B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
+    font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer;
+  }
+  .filters select:hover { border-color: #C9CFC8; }
+  .filters select:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+  .custom-range { display: none; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 0 20px 18px; }
+  .recent:has(option[value="custom"]:checked) .custom-range { display: flex; }
+  .custom-range label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .custom-range input { height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); }
+  .custom-range input:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+  .apply { height: 40px; padding: 0 16px; border-radius: 10px; background: var(--green); color: var(--white); font-size: 14px; font-weight: 800; display: flex; align-items: center; }
+  .apply:hover { background: var(--green-dark); color: var(--white); }
+
+  /* Donations waiting for the donor to confirm them */
+  @keyframes fold { to { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; margin-bottom: -24px; } }
+  .confirm-box { background: var(--amber-bg); border-radius: 20px; padding: 20px; max-height: 600px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 24px; }
+  .confirm-box h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
+  .confirm-box > div > p { margin-top: 4px; max-width: 86ch; font-size: 14px; line-height: 20px; color: var(--amber-text); }
+  .confirm-box ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .pend { background: var(--white); border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .pend input { position: absolute; opacity: 0; pointer-events: none; }
+  .pend-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 15px; line-height: 20px; }
+  .pend-what strong { font-size: 18px; line-height: 24px; font-weight: 800; }
+  .pend-what span:first-of-type { font-weight: 600; }
+  .pend-what span:last-of-type { color: var(--muted); }
+  .ask { display: flex; gap: 8px; }
+  .ask label { height: 36px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; cursor: pointer; }
+  .ask .yes { background: var(--green); color: var(--white); }
+  .ask .yes:hover { background: var(--green-dark); }
+  .ask .no { border: 1px solid var(--line); background: var(--white); color: var(--ink); }
+  .ask .no:hover { border-color: #C9CFC8; background: var(--head); }
+  .pend input:focus-visible ~ .ask { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 10px; }
+  .ok, .rejected { display: none; align-items: center; gap: 6px; height: 36px; font-size: 14px; font-weight: 700; }
+  .ok { color: var(--green); }
+  .rejected { color: var(--amber-link); }
+  .pend:has(input:checked) .ask { display: none; }
+  .pend:has(input[id^="y"]:checked) .ok { display: inline-flex; }
+  .pend:has(input[id^="n"]:checked) .rejected { display: inline-flex; }
+  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .confirm-box { animation: fold 0.45s ease 1.4s forwards; }
+  /* A donation answered "Not mine" is removed completely */
+  @keyframes gone { to { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; margin-bottom: -8px; } }
+  .pend:has(input[id^="n"]:checked) { max-height: 120px; overflow: hidden; animation: gone 0.4s ease 1.2s forwards; }
+  body:has(#n369562:checked) #d369562,
+  body:has(#n361735:checked) #d361735 { display: none; }
+
+  /* Rows outside the chosen period are hidden */
+  .recent:has(option[value="m1"]:checked) tr:is(.r3, .r6, .ry),
+  .recent:has(option[value="m3"]:checked) tr:is(.r6, .ry),
+  .recent:has(option[value="m6"]:checked) tr.ry { display: none; }
+  .recent:has(option[value="kiosk"]:checked) tbody tr:not([data-method="kiosk"]),
+  .recent:has(option[value="online"]:checked) tbody tr:not([data-method="online"]),
+  .recent:has(option[value="pos"]:checked) tbody tr:not([data-method="pos"]),
+  .recent:has(option[value="interac"]:checked) tbody tr:not([data-method="interac"]) { display: none; }
+
+  .card-foot { padding: 14px 20px; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .card-foot a { font-weight: 700; }
+  .missing-row { padding: 16px 20px; border-top: 1px solid var(--line-soft); background: var(--head); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .missing-row p { font-size: 15px; line-height: 20px; color: var(--muted); }
+  .report { height: 40px; padding: 0 16px; border: 1px solid var(--green); border-radius: 10px; background: var(--white); color: var(--green); font-size: 14px; font-weight: 800; display: flex; align-items: center; white-space: nowrap; }
+  .report:hover { background: var(--green); color: var(--white); }
+  .count { display: none; color: var(--muted); font-weight: 600; }
+  .recent:has(option[value="m1"]:checked):has(option[value="all"]:checked) .c-m1-all,
+  .recent:has(option[value="m1"]:checked):has(option[value="kiosk"]:checked) .c-m1-kiosk,
+  .recent:has(option[value="m1"]:checked):has(option[value="online"]:checked) .c-m1-online,
+  .recent:has(option[value="m1"]:checked):has(option[value="pos"]:checked) .c-m1-pos,
+  .recent:has(option[value="m1"]:checked):has(option[value="interac"]:checked) .c-m1-interac,
+  .recent:has(option[value="m3"]:checked):has(option[value="all"]:checked) .c-m3-all,
+  .recent:has(option[value="m3"]:checked):has(option[value="kiosk"]:checked) .c-m3-kiosk,
+  .recent:has(option[value="m3"]:checked):has(option[value="online"]:checked) .c-m3-online,
+  .recent:has(option[value="m3"]:checked):has(option[value="pos"]:checked) .c-m3-pos,
+  .recent:has(option[value="m3"]:checked):has(option[value="interac"]:checked) .c-m3-interac,
+  .recent:has(option[value="m6"]:checked):has(option[value="all"]:checked) .c-m6-all,
+  .recent:has(option[value="m6"]:checked):has(option[value="kiosk"]:checked) .c-m6-kiosk,
+  .recent:has(option[value="m6"]:checked):has(option[value="online"]:checked) .c-m6-online,
+  .recent:has(option[value="m6"]:checked):has(option[value="pos"]:checked) .c-m6-pos,
+  .recent:has(option[value="m6"]:checked):has(option[value="interac"]:checked) .c-m6-interac,
+  .recent:has(option[value="ytd"]:checked):has(option[value="all"]:checked) .c-ytd-all,
+  .recent:has(option[value="ytd"]:checked):has(option[value="kiosk"]:checked) .c-ytd-kiosk,
+  .recent:has(option[value="ytd"]:checked):has(option[value="online"]:checked) .c-ytd-online,
+  .recent:has(option[value="ytd"]:checked):has(option[value="pos"]:checked) .c-ytd-pos,
+  .recent:has(option[value="ytd"]:checked):has(option[value="interac"]:checked) .c-ytd-interac,
+  .recent:has(option[value="custom"]:checked):has(option[value="all"]:checked) .c-custom-all,
+  .recent:has(option[value="custom"]:checked):has(option[value="kiosk"]:checked) .c-custom-kiosk,
+  .recent:has(option[value="custom"]:checked):has(option[value="online"]:checked) .c-custom-online,
+  .recent:has(option[value="custom"]:checked):has(option[value="pos"]:checked) .c-custom-pos,
+  .recent:has(option[value="custom"]:checked):has(option[value="interac"]:checked) .c-custom-interac { display: inline; }
+
+  .scroll { overflow-x: auto; }
+
+  table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; }
+  th, td { padding: 14px 20px; border-bottom: 1px solid var(--line-soft); text-align: left; }
+  thead th { background: var(--head); font-size: 12px; line-height: 16px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; border-top: 1px solid var(--line); }
+  tbody th, tbody td { font-size: 15px; line-height: 20px; }
+  tbody th { font-weight: 500; }
+  tbody td { color: var(--muted); }
+  .amount, .date { text-align: right; }
+  .nw { white-space: nowrap; }
+  .recent:not(.receipts):not(.subs) :is(th, td) { padding-left: 14px; padding-right: 14px; }
+  .recent:not(.receipts):not(.subs) :is(th, td):first-child { padding-left: 20px; }
+  .recent:not(.receipts):not(.subs) :is(th, td):last-child { padding-right: 20px; }
+  td.id { font-variant-numeric: tabular-nums; }
+  td.amount, td.date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tbody td.amount { color: var(--ink); font-weight: 600; }
+
+
+  /* Overview */
+  .attn { background: var(--amber-bg); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
+  .attn h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
+  .attn ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .attn li { background: var(--white); border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .attn .what { display: flex; flex-direction: column; gap: 2px; }
+  .attn .what strong { font-size: 15px; line-height: 20px; font-weight: 700; }
+  .attn .what span { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .go-link { height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; }
+  .go-link:hover { border-color: #C9CFC8; background: var(--head); color: var(--ink); }
+  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .attn .v-item, body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .attn.solo { display: none; }
+  .acts table { min-width: 0; }
+  .acts tbody tr { position: relative; }
+  .acts tbody tr:hover { background: var(--head); }
+  .acts :is(td, th) { white-space: nowrap; }
+  .acts tbody th { white-space: normal; }
+  .acts .row-link { color: var(--ink); font-weight: 500; }
+  .acts .row-link::after { content: ""; position: absolute; inset: 0; }
+  .acts .row-link:focus-visible { outline: 0; }
+  .acts tr:has(.row-link:focus-visible) { outline: 2px solid var(--green); outline-offset: -2px; }
+  .acts .more { display: block; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); }
+  .acts td.when, .acts td.type { color: var(--muted); }
+  .acts .none { color: #A9B1AB; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .acts .go { width: 1%; text-align: right; }
+  .acts .go-link { position: relative; z-index: 1; height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; }
+  @media (max-width: 640px) {
+    .acts tbody td.go { display: none; }
+    .acts tbody tr { padding-right: 40px !important; }
+    .acts tbody tr::after { content: ""; position: absolute; right: 20px; top: 50%; width: 7px; height: 7px; border-right: 2px solid #A9B1AB; border-top: 2px solid #A9B1AB; transform: translateY(-50%) rotate(45deg); }
+  }
+  .acts .card-head > a { font-size: 14px; font-weight: 700; }
+  .acts.giving-only .type { display: none; }
+  .acts td.ref, .acts td.for { color: var(--muted); }
+  .acts td.ref { font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .acts tbody :is(td.ref, td.for) { display: none; } }
+  @media (min-width: 641px) { .acts :is(th, td) { padding-left: 12px; padding-right: 12px; } .acts :is(th, td):first-child { padding-left: 20px; } .acts :is(th, td):last-child { padding-right: 20px; } }
+  .ast { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; color: var(--muted); }
+  .ast::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #A9B1AB; }
+  .ast.good { color: var(--green-dark); }
+  .ast.good::before { background: var(--green); }
+  .ast.wait { color: var(--amber-link); }
+  .ast.wait::before { background: #E0A100; }
+  @media (max-width: 640px) {
+    .acts .scroll { overflow: visible; }
+    .acts table, .acts tbody { display: block; }
+    .acts thead { display: none; }
+    .acts tbody tr { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 6px; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .acts tbody tr:last-child { border-bottom: 0; }
+    .acts tbody :is(td, th) { display: block; padding: 0 !important; border: 0; text-align: left; }
+    .acts tbody th { grid-area: 1 / 1 / 2 / 3; }
+    .acts .row-link { font-size: 15px; line-height: 22px; font-weight: 600; }
+    .acts .more { display: none; }
+    .acts tbody td.amount { grid-area: 1 / 3; text-align: right; font-size: 16px; }
+    .acts tbody td.amount:has(.none) { visibility: hidden; }
+    .acts tbody td.type { grid-area: 2 / 1; font-size: 13px; line-height: 18px; }
+    .acts tbody td.type::after { content: "·"; margin-left: 6px; }
+    .acts tbody td.when { grid-area: 2 / 2; font-size: 13px; line-height: 18px; }
+    .acts.giving-only tbody td.when { grid-area: 2 / 1 / 3 / 3; }
+    .acts tbody td.status { grid-area: 2 / 3; text-align: right; font-size: 13px; line-height: 18px; }
+  }
+  .ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .ov .card-head > a { font-size: 14px; font-weight: 700; }
+  .ov dl { margin: 0; }
+  .ov dl div { margin: 0 20px; padding: 14px 0; border-top: 1px solid var(--line-soft); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 15px; line-height: 20px; }
+  .ov dt { color: var(--muted); }
+  .ov dd { margin: 0; text-align: right; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ov dd small { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .ov dd.warn { color: var(--amber-link); }
+  .ov dl div:last-child { padding-bottom: 18px; }
+
+  /* Motion */
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes settle { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+  .greeting, .kpis li, .confirm-box, .primary > .card, .pair > .card, .menu nav { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .kpis li:nth-child(1) { animation-delay: 0.06s; }
+  .kpis li:nth-child(2) { animation-delay: 0.12s; }
+  .kpis li:nth-child(3) { animation-delay: 0.18s; }
+  .kpis li:nth-child(4) { animation-delay: 0.24s; }
+  .pair > .card:nth-child(1) { animation-delay: 0.08s; }
+  .pair > .card:nth-child(2) { animation-delay: 0.16s; }
+  .confirm-box { animation-delay: 0.28s; }
+  .primary > .card { animation-delay: 0.34s; }
+  a, label, select, .menu-button { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease; }
+  .report:active, .download:active, .apply:active, .ask label:active { transform: scale(0.97); }
+  .kpis li { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .kpis li:hover { border-color: #CDD3CC; box-shadow: 0 6px 20px rgba(22, 33, 27, 0.06); }
+  tbody tr { transition: background-color 0.15s ease; }
+  tbody tr:hover { background: var(--head); }
+  .pend:has(input:checked) :is(.ok, .rejected) { animation: settle 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .recent:has(option[value="custom"]:checked) .custom-range { animation: rise 0.25s ease both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  @media (max-width: 1100px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    /* Phone menu: a drawer that slides in from the left, opened by the button in the header */
+    .account-menu { display: none; }
+    .acc-open { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); cursor: pointer; }
+    .acc-open:hover { background: var(--head); }
+    .acc-open .avatar, .menu-who .avatar { display: none; }
+    .menu-who { display: flex; align-items: center; gap: 10px; font-size: 18px; padding-left: 4px; }
+    .menu-who .avatar { flex: none; width: 40px; height: 40px; border-radius: 20px; }
+    .menu-lang { display: flex; margin: 8px 0 0; padding: 14px 12px 4px; border-top: 1px solid var(--line-soft); border-bottom: 0; }
+    .menu { position: absolute; width: 0; height: 0; flex: none; }
+    .menu-toggle { display: block; position: absolute; opacity: 0; pointer-events: none; }
+    .menu-backdrop { display: block; position: fixed; inset: 0; z-index: 90; background: rgba(22, 33, 27, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .menu nav { display: block; position: fixed; z-index: 100; top: 0; right: 0; bottom: 0; width: min(312px, 86vw); max-height: none; margin: 0; padding: 12px 12px 24px; background: var(--white); border: 0; border-radius: 20px 0 0 20px; box-shadow: 0 0 40px rgba(22, 33, 27, 0.18); overflow-y: auto; overscroll-behavior: contain; animation: none; transform: translateX(104%); visibility: hidden; transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.28s; }
+    .menu-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 12px 8px; margin-bottom: 6px; border-bottom: 1px solid var(--line-soft); font-size: 18px; line-height: 24px; font-weight: 800; }
+    .menu-close { width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 28px; line-height: 1; font-weight: 400; color: var(--muted); cursor: pointer; }
+    .menu-close:hover { background: var(--head); color: var(--ink); }
+    .menu a { height: 46px; font-size: 16px; }
+    .menu-toggle:checked ~ .menu-backdrop { opacity: 1; pointer-events: auto; }
+    .menu-toggle:checked ~ nav { transform: none; visibility: visible; transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s; }
+    body:has(.menu-toggle:checked) { overflow: hidden; }
+  }
+  /* Click a donation to see all of its details */
+  .open { all: unset; cursor: pointer; font: inherit; color: inherit; }
+  .open::after { content: ""; position: absolute; inset: 0; }
+  .gifts tbody tr { position: relative; cursor: pointer; }
+  .open:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+  .detail { width: min(400px, calc(100vw - 32px)); margin: auto; padding: 20px; border: 0; border-radius: 20px; background: var(--white); color: var(--ink); box-shadow: 0 24px 64px rgba(22, 33, 27, 0.25); }
+  .detail:popover-open { animation: rise 0.2s ease both; }
+  .detail::backdrop { background: rgba(22, 33, 27, 0.4); }
+  .detail-head { display: flex; align-items: center; justify-content: space-between; }
+  .detail-head h3 { font-size: 15px; line-height: 20px; font-weight: 700; color: var(--muted); }
+  .close { all: unset; width: 36px; height: 36px; margin: -8px -8px -8px 0; border-radius: 18px; cursor: pointer; font-size: 24px; line-height: 36px; text-align: center; color: var(--muted); }
+  .close:hover { background: var(--ground); color: var(--ink); }
+  .detail-amount { margin-top: 4px; font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -0.02em; }
+  .detail dl { margin: 16px 0 0; }
+  .detail dl div { padding: 10px 0; border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; gap: 16px; font-size: 15px; line-height: 20px; }
+  .detail dt { color: var(--muted); }
+  .detail dd { margin: 0; font-weight: 600; text-align: right; }
+
+  /* Filters: inline on a computer, behind an icon on phones */
+  .chosen, .filter-button, .sheet-title, .sheet-label, .sheet-done { display: none; }
+  .chosen span { display: none; }
+  .chosen .dot { display: inline; margin: 0 6px; }
+  .recent:has(#period option[value="m1"]:checked) .cp-m1,
+  .recent:has(#period option[value="m3"]:checked) .cp-m3,
+  .recent:has(#period option[value="m6"]:checked) .cp-m6,
+  .recent:has(#period option[value="ytd"]:checked) .cp-ytd,
+  .recent:has(#period option[value="custom"]:checked) .cp-custom,
+  .recent:has(#method option[value="all"]:checked) .cs-all,
+  .recent:has(#method option[value="kiosk"]:checked) .cs-kiosk,
+  .recent:has(#method option[value="online"]:checked) .cs-online,
+  .recent:has(#method option[value="pos"]:checked) .cs-pos,
+  .recent:has(#method option[value="interac"]:checked) .cs-interac { display: inline; }
+  @media (min-width: 641px) {
+    #filters { position: static; inset: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; width: auto; height: auto; color: inherit; display: flex; }
+  }
+  @media (max-width: 640px) {
+    .gifts .card-head { flex-wrap: nowrap; align-items: center; }
+    .chosen { display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .filter-button { all: unset; box-sizing: border-box; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .filter-button:active { background: var(--head); }
+    .filter-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    #filters { position: fixed; inset: auto 0 0 0; box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 20px 20px 24px; border: 0; border-radius: 20px 20px 0 0; background: var(--white); color: var(--ink); box-shadow: 0 -12px 40px rgba(22, 33, 27, 0.2); flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+    #filters:not(:popover-open) { display: none; }
+    #filters:popover-open { display: flex; animation: rise 0.2s ease both; }
+    #filters::backdrop { background: rgba(22, 33, 27, 0.4); }
+    #filters select { flex: none; width: 100%; height: 48px; }
+    .sheet-title { display: block; margin-bottom: 4px; font-size: 18px; line-height: 24px; font-weight: 800; }
+    .sheet-label { display: block; margin-top: 6px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted); }
+    .sheet-done { all: unset; box-sizing: border-box; margin-top: 12px; height: 48px; border-radius: 12px; background: var(--green); color: var(--white); font-size: 15px; font-weight: 800; text-align: center; cursor: pointer; display: block; }
+  }
+
+  /* Phones: each donation is a short entry; tapping it opens the details */
+  @media (max-width: 640px) {
+    .card-head { gap: 12px; }
+    .card-head .filters { flex: 1 0 100%; flex-wrap: nowrap; }
+    .card-head .filters select { flex: 1 1 0; min-width: 0; width: 100%; height: 44px; text-overflow: ellipsis; }
+    .gifts .scroll { overflow: visible; }
+    .gifts table, .gifts tbody { display: block; min-width: 0; }
+    .gifts thead, .gifts tbody td.nw, .gifts tbody td.id { display: none; }
+    .gifts tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 36px 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .gifts tbody tr:last-child { border-bottom: 0; }
+    .gifts tbody tr::after { content: ""; position: absolute; right: 20px; top: 50%; width: 7px; height: 7px; border-right: 2px solid #A9B1AB; border-top: 2px solid #A9B1AB; transform: translateY(-50%) rotate(45deg); }
+    .gifts tbody :is(td, th) { display: block; padding: 0 !important; border: 0; text-align: left; }
+    .gifts tbody th { grid-area: 1 / 1; font-size: 15px; line-height: 22px; font-weight: 600; }
+    .gifts tbody td.amount { grid-area: 1 / 2 / 3 / 3; align-self: center; font-size: 16px; }
+    .gifts tbody td.date { grid-area: 2 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+  }
+
+  @media (max-width: 640px) {
+    .bell-panel { width: min(320px, calc(100vw - 32px)); right: -56px; }
+    .kpis { gap: 12px; }
+    .kpis li { padding: 14px; border-radius: 16px; }
+    .kpis .label { font-size: 13px; line-height: 18px; }
+    .acts tbody td.amount { grid-area: 1 / 3 / 3 / 4 !important; align-self: center; }
+    .kpis .figure { font-size: 22px; line-height: 28px; }
+    .site-header .inner { padding: 12px 16px; gap: 12px 16px; }
+    main { padding: 24px 16px 40px; }
+    .greeting h1 { font-size: 26px; line-height: 32px; }
+  }
+
+  /* Subscriptions page */
+  .kpis.three { grid-template-columns: repeat(3, 1fr); }
+  .subs table { min-width: 0; }
+  .subs th, .subs td { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+  .subs :is(th, td):first-child { padding-left: 20px; }
+  .subs :is(th, td):last-child { padding-right: 20px; }
+  .state { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .state::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #A9B1AB; }
+  .state.active { color: var(--green-dark); }
+  .state.active::before { background: var(--green); }
+  .subs td.action { text-align: right; white-space: nowrap; }
+  .subs .cancel { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; }
+  .subs .cancel:hover { border-color: #C9CFC8; background: var(--head); color: var(--ink); }
+  .subs tr.ended th { color: var(--muted); font-weight: 500; }
+  .subs:has(option[value="active"]:checked) tbody tr:not(.active),
+  .subs:has(option[value="ended"]:checked) tbody tr:not(.ended) { display: none; }
+  @media (max-width: 1100px) {
+    .kpis.three { grid-template-columns: repeat(3, 1fr); }
+  }
+  .subs tbody tr { position: relative; cursor: pointer; }
+  .subs .cancel { position: relative; z-index: 1; }
+  .detail-amount small { font-size: 16px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .cancel-full { margin-top: 16px; height: 44px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .cancel-full:hover { border-color: #C9CFC8; background: var(--head); color: var(--ink); }
+  @media (max-width: 640px) {
+    .subs .scroll { overflow: visible; }
+    .subs table, .subs tbody { display: block; min-width: 0; }
+    .subs thead, .subs tbody td:is(.id, .freq, .started, .status, .action) { display: none; }
+    .subs tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 36px 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .subs tbody tr:last-child { border-bottom: 0; }
+    .subs tbody tr::after { content: ""; position: absolute; right: 20px; top: 50%; width: 7px; height: 7px; border-right: 2px solid #A9B1AB; border-top: 2px solid #A9B1AB; transform: translateY(-50%) rotate(45deg); }
+    .subs tbody :is(td, th) { display: block; padding: 0 !important; border: 0; text-align: left; white-space: normal; }
+    .subs tbody th { grid-area: 1 / 1; font-size: 15px; line-height: 22px; font-weight: 600; }
+    .subs tbody td.amount { grid-area: 1 / 2 / 3 / 3; align-self: center; font-size: 16px; }
+    .subs tbody td.amount::after { content: " / mo"; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .subs tbody td.next { grid-area: 2 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .subs tbody tr.active td.next { color: var(--green-dark); font-weight: 600; }
+    .subs tbody tr.active td.next::before { content: "Active, next payment "; }
+    .kpis.three { grid-template-columns: 1fr 1fr; }
+    .kpis.three li:first-child { grid-column: 1 / -1; }
+  }
+
+  /* Tax receipts page */
+  .pair { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+  .ready, .current { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .ready-top { display: flex; align-items: center; gap: 14px; }
+  .ready-icon { width: 44px; height: 44px; flex-shrink: 0; border-radius: 22px; background: var(--green-tint); color: var(--green); display: flex; align-items: center; justify-content: center; }
+  .ready h2, .current h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
+  .ready .sub, .current .sub { display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 40px; }
+  .facts dt { font-size: 13px; line-height: 18px; color: var(--muted); }
+  .facts dd { margin: 2px 0 0; font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .download { align-self: flex-start; height: 44px; padding: 0 20px; border-radius: 12px; background: var(--green); color: var(--white); font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .download:hover { background: var(--green-dark); color: var(--white); }
+  .current .figure { font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; }
+  .current p { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .receipts table { min-width: 640px; }
+  .receipts td.year { font-weight: 500; color: var(--ink); }
+  .receipts .get { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .receipts td.action { text-align: right; }
+  .receipts:has(option[value="y2025"]:checked) tbody tr:not([data-year="2025"]),
+  .receipts:has(option[value="y2024"]:checked) tbody tr:not([data-year="2024"]),
+  .receipts:has(option[value="y2023"]:checked) tbody tr:not([data-year="2023"]) { display: none; }
+  @media (max-width: 900px) {
+    .pair { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .receipts .scroll { overflow: visible; }
+    .receipts table, .receipts tbody { display: block; min-width: 0; }
+    .receipts thead { display: none; }
+    .receipts tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .receipts tbody tr:last-child { border-bottom: 0; }
+    .receipts tbody td { display: block; padding: 0 !important; border: 0; text-align: left; }
+    .receipts tbody td.year { grid-area: 1 / 1; font-size: 16px; line-height: 22px; font-weight: 600; }
+    .receipts tbody td.year::after { content: " tax receipt"; }
+    .receipts tbody td.amount { grid-area: 1 / 2; text-align: right; font-size: 16px; }
+    .receipts tbody td.num { grid-area: 2 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .receipts tbody td.issued { grid-area: 3 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .receipts tbody td.issued::before { content: "Issued "; }
+    .receipts tbody td.action { grid-area: 2 / 2 / 4 / 3; align-self: end; }
+    .facts { grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+    .download { align-self: stretch; justify-content: center; }
+  }
+
+  /* Design 2: parent and donor */
+  .menu a { display: flex; align-items: center; gap: 10px; }
+  .menu .mi { flex-shrink: 0; opacity: 0.7; }
+  .menu a:hover .mi, .menu a[aria-current] .mi { opacity: 1; }
+  /* Menu categories with their pages as indented sub-items */
+  .menu .group { margin: 6px 0 0; height: 36px; padding: 0 12px; font-size: 15px; line-height: 36px; font-weight: 700; color: var(--ink); }
+  .menu .group + ul { margin: 0 0 6px 18px; padding: 0; }
+  .menu .group + ul a { font-size: 14px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .b0 { display: none; }
+  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .b0 { display: block; }
+  body .caught { display: none; }
+  .todo { background: var(--amber-bg); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .todo h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
+  .todo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .todo li { background: var(--white); border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .todo .what { display: flex; flex-direction: column; gap: 2px; }
+  .todo .what strong { font-size: 15px; line-height: 20px; font-weight: 700; }
+  .todo .what span { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .act { height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; }
+  .act:hover { border-color: #C9CFC8; background: var(--head); color: var(--ink); }
+  .act.main { border-color: var(--green); background: var(--green); color: var(--white); }
+  .act.main:hover { border-color: var(--green-dark); background: var(--green-dark); color: var(--white); }
+  .act.small { height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; }
+  .act:active { transform: scale(0.97); }
+  .kids { list-style: none; margin: 0; padding: 0; }
+  .kids li { padding: 14px 20px; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+  .kids .who { display: flex; align-items: center; gap: 12px; }
+  .kids .initial { width: 36px; height: 36px; flex-shrink: 0; border-radius: 18px; background: var(--green-tint); color: var(--green-dark); font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .kids strong { display: block; font-size: 15px; line-height: 20px; font-weight: 700; }
+  .kids .where { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .kids .year { font-size: 14px; color: var(--muted); }
+  .paid, .unpaid { font-weight: 500; white-space: nowrap; }
+  .paid { color: var(--muted); }
+  .unpaid { color: var(--amber-link); }
+  td.action { text-align: right; white-space: nowrap; }
+  .card-head > a { font-size: 14px; font-weight: 700; }
+  /* Side menu as a white panel down the left edge */
+  @media (min-width: 901px) {
+    .site-header .inner { max-width: none; }
+    main { max-width: none; margin: 0; padding: 0; gap: 0; flex-wrap: nowrap; align-items: stretch; min-height: calc(100vh - 69px); }
+    .menu { flex: 0 0 256px; width: auto; background: var(--white); border-right: 1px solid var(--line); animation: none; }
+    .menu nav { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 20px 16px 24px; }
+    .primary { flex: 1 1 auto; max-width: none; padding: 32px 32px 48px; }
+  }
+  /* Direct withdrawal form */
+  .dw form { padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 20px; }
+  .dw .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .dw .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .dw .field > label, .dw .field > .lbl { font-size: 14px; line-height: 20px; font-weight: 700; }
+  .dw .hint { font-size: 13px; line-height: 18px; color: var(--muted); }
+  .dw input[type="text"], .dw select { box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--white); color: var(--ink); font: inherit; font-size: 15px; }
+  .dw select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2316211B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .dw input[type="text"]::placeholder { color: #9AA39D; }
+  .dw input[type="text"]:hover, .dw select:hover { border-color: #C9CFC8; }
+  .dw input[type="text"]:focus-visible, .dw select:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+  .dw .upload { box-sizing: border-box; min-height: 48px; padding: 7px 14px 7px 8px; border: 1px dashed #C3CAC4; border-radius: 12px; background: var(--head); display: flex; align-items: center; }
+  .dw input[type="file"] { width: 100%; font: inherit; font-size: 14px; color: var(--muted); }
+  .dw input[type="file"]::file-selector-button { margin-right: 12px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .dw .where { padding: 14px 16px; border-radius: 12px; background: var(--head); font-size: 14px; line-height: 20px; color: var(--muted); }
+  .dw .agree { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 22px; cursor: pointer; }
+  .dw .agree input { flex-shrink: 0; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--green); }
+  .dw .authorize { all: unset; box-sizing: border-box; height: 48px; padding: 0 28px; border-radius: 12px; background: var(--green); color: var(--white); font-size: 15px; font-weight: 800; text-align: center; cursor: pointer; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; transition: background-color 0.15s ease, opacity 0.15s ease; }
+  .dw .authorize:hover { background: var(--green-dark); }
+  .dw .authorize:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .dw:has(#dw-agree:not(:checked)) .authorize { opacity: 0.45; pointer-events: none; }
+  @media (max-width: 640px) {
+    .dw .fields { grid-template-columns: 1fr; }
+    .dw .authorize { align-self: stretch; justify-content: center; }
+  }
+  /* Applications */
+  .apps table { min-width: 0; }
+  .apps :is(th, td) { white-space: nowrap; }
+  .apps tbody tr { position: relative; cursor: pointer; }
+  .apps .again { position: relative; z-index: 1; height: 32px; padding: 0 12px; border: 1px solid var(--green); border-radius: 8px; background: var(--white); color: var(--green); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
+  .apps .again::after { content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
+  .apps .again:hover { background: var(--green); color: var(--white); }
+  .apps .st { color: var(--ink); }
+  .apps .st::before { display: none; }
+  .docs .st::before { display: none; }
+  .ap { font-weight: 500; color: var(--ink); }
+  .ap.abandoned, .ap.outdated, .apps .none { font-weight: 500; color: var(--muted); }
+  .st { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; }
+  .st::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #A9B1AB; }
+  .st.accepted { color: var(--green-dark); }
+  .st.accepted::before { background: var(--green); }
+  .st.review { color: var(--amber-link); }
+  .st.review::before { background: #E0A100; }
+  .apps:has(option[value="y2027"]:checked) tbody tr:not([data-year="2027-28"]),
+  .apps:has(option[value="y2026"]:checked) tbody tr:not([data-year="2026-27"]) { display: none; }
+  .detail .go { margin-top: 16px; height: 44px; border-radius: 12px; background: var(--green); color: var(--white); font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .detail .go:hover { background: var(--green-dark); color: var(--white); }
+  @media (max-width: 1100px) and (min-width: 641px) {
+    .apps table { min-width: 860px; }
+  }
+  @media (max-width: 640px) {
+    .apps .scroll { overflow: visible; }
+    .apps table, .apps tbody { display: block; }
+    .apps thead, .apps tbody td:is(.applied, .view), .apps tbody tr.nostatus td.status { display: none; }
+    .apps tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 36px 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .apps tbody tr:last-child { border-bottom: 0; }
+    .apps tbody tr::after { content: ""; position: absolute; right: 20px; top: 50%; width: 7px; height: 7px; border-right: 2px solid #A9B1AB; border-top: 2px solid #A9B1AB; transform: translateY(-50%) rotate(45deg); }
+    .apps tbody :is(td, th) { display: block; padding: 0 !important; border: 0; text-align: left; white-space: normal; }
+    .apps tbody th { grid-area: 1 / 1 / 2 / 3; font-size: 15px; line-height: 22px; font-weight: 600; }
+    .apps tbody td.child { grid-area: 2 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .apps tbody td.year { grid-area: 3 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .apps tbody td.status, .apps tbody tr.nostatus td.view { display: block; grid-area: 2 / 2 / 4 / 3; align-self: center; font-size: 13px; }
+  }
+  /* Invoices */
+  .inv table { min-width: 0; }
+  .inv :is(th, td) { white-space: nowrap; padding-left: 10px !important; padding-right: 10px !important; }
+  .inv :is(th, td):first-child { padding-left: 20px !important; }
+  .inv :is(th, td):last-child { padding-right: 20px !important; }
+  .inv tbody tr { position: relative; cursor: pointer; }
+  .inv tbody .act { position: relative; z-index: 1; }
+  .inv td.charge { white-space: normal; min-width: 170px; }
+  .st.owing { color: var(--amber-link); }
+  .st.owing::before { background: #E0A100; }
+  .st.done { color: var(--muted); }
+  .owing-bar { margin: 0 20px 18px; padding: 14px 16px; border-radius: 12px; background: var(--amber-bg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .owing-bar p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; color: var(--amber-text); }
+  .owing-bar strong { font-size: 18px; line-height: 24px; font-weight: 800; color: var(--ink); }
+  .owing-bar span { font-size: 14px; line-height: 20px; }
+  .inv:has(option[value="paid"]:checked) .owing-bar { display: none; }
+  .inv .charge span { display: block; }
+  .inv .charge .prog { color: var(--ink); }
+  .inv .charge .kind { font-size: 13px; line-height: 18px; color: var(--muted); font-weight: 500; }
+  .inv tr.is-paid td.bal { font-weight: 500; color: var(--muted); }
+  .inv:has(option[value="unpaid"]:checked) tbody tr:not(.is-unpaid),
+  .inv:has(option[value="paid"]:checked) tbody tr:not(.is-paid) { display: none; }
+  @media (max-width: 1100px) and (min-width: 641px) {
+    .inv table { min-width: 860px; }
+  }
+  @media (max-width: 640px) {
+    .inv .scroll { overflow: visible; }
+    .inv table, .inv tbody { display: block; }
+    .inv thead, .inv tbody td:is(.id, .year, .bal, .action) { display: none; }
+    .inv tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 36px 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .inv tbody tr:last-child { border-bottom: 0; }
+    .inv tbody tr::after { content: ""; position: absolute; right: 20px; top: 50%; width: 7px; height: 7px; border-right: 2px solid #A9B1AB; border-top: 2px solid #A9B1AB; transform: translateY(-50%) rotate(45deg); }
+    .inv tbody :is(td, th) { display: block; padding: 0 !important; border: 0; text-align: left; white-space: normal; }
+    .inv tbody td.charge { grid-area: 1 / 1; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink); }
+    .inv tbody th { grid-area: 2 / 1; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); }
+    .inv tbody td.date { grid-area: 3 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .inv tbody td.date::before { content: "Due "; }
+    .inv tbody td.amount { grid-area: 1 / 2; text-align: right; font-size: 16px; }
+    .inv tbody td.status { grid-area: 2 / 2 / 4 / 3; text-align: right; font-size: 13px; }
+  }
+  /* Requested documents */
+  .docs table { min-width: 0; }
+  .docs :is(th, td) { white-space: nowrap; }
+  .docs td.prog { white-space: normal; min-width: 150px; }
+  @media (min-width: 641px) {
+    .docs :is(th, td) { padding-left: 12px; padding-right: 12px; }
+    .docs :is(th, td):first-child { padding-left: 20px; }
+    .docs :is(th, td):last-child { padding-right: 20px; }
+  }
+  .docs tbody tr { position: relative; cursor: pointer; }
+  .docs tbody th { color: var(--ink); }
+  .docs tbody button.act { position: relative; z-index: 1; font-family: inherit; cursor: pointer; }
+  .docs:has(option[value="needed"]:checked) tbody tr:not(.is-needed),
+  .docs:has(option[value="uploaded"]:checked) tbody tr:not(.is-uploaded) { display: none; }
+  .docs:has(option[value="uploaded"]:checked) .owing-bar { display: none; }
+  .detail .pick { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; }
+  .detail .pick .upload { box-sizing: border-box; min-height: 48px; padding: 7px 14px 7px 8px; border: 1px dashed #C3CAC4; border-radius: 12px; background: var(--head); display: flex; align-items: center; }
+  .detail .pick input[type="file"] { width: 100%; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .detail .pick input[type="file"]::file-selector-button { margin-right: 12px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .detail .pick .hint { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); }
+  @media (max-width: 1100px) and (min-width: 641px) {
+    .docs table { min-width: 880px; }
+  }
+  @media (max-width: 640px) {
+    .docs .scroll { overflow: visible; }
+    .docs table, .docs tbody { display: block; }
+    .docs thead, .docs tbody td:is(.year, .action) { display: none; }
+    .docs tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 36px 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .docs tbody tr:last-child { border-bottom: 0; }
+    .docs tbody tr::after { content: ""; position: absolute; right: 20px; top: 50%; width: 7px; height: 7px; border-right: 2px solid #A9B1AB; border-top: 2px solid #A9B1AB; transform: translateY(-50%) rotate(45deg); }
+    .docs tbody :is(td, th) { display: block; padding: 0 !important; border: 0; text-align: left; white-space: normal; }
+    .docs tbody th { grid-area: 1 / 1 / 2 / 3; font-size: 15px; line-height: 22px; font-weight: 600; }
+    .docs tbody td.child { grid-area: 2 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .docs tbody td.prog { grid-area: 3 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .docs tbody td.asked { grid-area: 4 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .docs tbody td.asked::before { content: "Requested "; }
+    .docs tbody td.status { grid-area: 2 / 2 / 5 / 3; align-self: center; font-size: 13px; }
+  }
+  /* Verification */
+  .verify-link { padding: 14px 16px; border-radius: 16px; background: var(--amber-bg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.28s both; }
+  .verify-link p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; color: var(--amber-text); font-size: 14px; line-height: 20px; }
+  .verify-link strong { font-size: 16px; line-height: 22px; font-weight: 800; color: var(--ink); }
+  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .verify-link { display: none; }
+  .all-done { display: none; padding: 20px; border-radius: 20px; background: var(--white); border: 1px solid var(--line); font-size: 15px; line-height: 22px; color: var(--muted); }
+  .all-done strong { display: block; font-size: 18px; line-height: 24px; font-weight: 800; color: var(--ink); }
+  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .all-done { display: block; animation: rise 0.4s ease 1.8s both; }
+  .vcard { max-height: 4000px; overflow: hidden; scroll-margin-top: 100vh; }
+  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .vcard { animation: fold 0.45s ease 1.4s forwards; }
+  .vcard .why { margin: 0 20px 18px; padding: 14px 16px; border-radius: 12px; background: var(--amber-bg); color: var(--amber-text); font-size: 14px; line-height: 20px; }
+  .vcard table { min-width: 0; }
+  .vcard :is(th, td) { white-space: nowrap; }
+  .vcard .answer { text-align: right; }
+  .vcard td.answer input { position: absolute; opacity: 0; pointer-events: none; }
+  .vcard .ask { display: inline-flex; }
+  .vcard .ask label { height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; }
+  .vcard td.answer:has(input:checked) .ask { display: none; }
+  .vcard td.answer:has(input[id^="y"]:checked) .ok, .vcard td.answer:has(input[id^="n"]:checked) .rejected { display: inline-flex; animation: settle 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .vcard td.answer input:focus-visible ~ .ask { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+  @keyframes rowgone { to { opacity: 0; visibility: collapse; } }
+  .vcard tr:has(input[id^="n"]:checked) { animation: rowgone 0.3s ease 1.2s forwards; }
+  @media (max-width: 1100px) and (min-width: 641px) {
+    .vcard table { min-width: 820px; }
+  }
+  @media (max-width: 640px) {
+    .vcard .scroll { overflow: visible; }
+    .vcard table, .vcard tbody { display: block; }
+    .vcard thead, .vcard tbody td.id { display: none; }
+    .vcard tbody tr { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 6px; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .vcard tbody tr:last-child { border-bottom: 0; }
+    .vcard tbody :is(td, th) { display: block; padding: 0 !important; border: 0; text-align: left; white-space: normal; }
+    .vcard tbody th { grid-area: 1 / 1 / 2 / 3; font-size: 15px; line-height: 22px; font-weight: 600; }
+    .vcard tbody td.amount { grid-area: 1 / 3; text-align: right; font-size: 16px; }
+    .vcard tbody td.date { grid-area: 2 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .vcard tbody td.src { grid-area: 2 / 2; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .vcard tbody td.src::before { content: "·"; margin-right: 6px; }
+    .vcard tbody td.answer { grid-area: 3 / 1 / 4 / 4; margin-top: 10px; }
+    .vcard .ask label { height: 36px; padding: 0 14px; font-size: 14px; }
+  }
+  .answers table { min-width: 0; }
+  @media (max-width: 640px) {
+    .answers .scroll { overflow: visible; }
+    .answers table, .answers tbody { display: block; }
+    .answers thead, .answers tbody td.id { display: none; }
+    .answers tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .answers tbody tr:last-child { border-bottom: 0; }
+    .answers tbody :is(td, th) { display: block; padding: 0 !important; border: 0; text-align: left; }
+    .answers tbody th { grid-area: 1 / 1; font-weight: 600; }
+    .answers tbody td.amount { grid-area: 1 / 2; text-align: right; }
+    .answers tbody td.date { grid-area: 2 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .answers tbody td.status { grid-area: 2 / 2; text-align: right; font-size: 13px; }
+  }
+  /* Children */
+  .kidsp table { min-width: 0; }
+  .kidsp tbody tr { position: relative; cursor: pointer; }
+  .kidsp td.action { text-align: right; }
+  .kidsp td.action button, .add-child { all: unset; box-sizing: border-box; position: relative; z-index: 1; cursor: pointer; font-family: inherit; }
+  .kidsp td.action button { color: var(--green); font-size: 14px; font-weight: 700; }
+  .kidsp td.action button:hover { color: var(--green-dark); }
+  .add-child { height: 40px; padding: 0 16px; border-radius: 10px; background: var(--green); color: var(--white); font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+  .add-child:hover { background: var(--green-dark); }
+  .add-child:focus-visible, .kidsp td.action button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .detail.wide { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
+  .detail.wide form { padding: 16px 0 0; }
+  .detail.wide .fields { gap: 16px; }
+  .dw .check { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 22px; cursor: pointer; }
+  .dw .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+  .dw .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dw .buttons .authorize { align-self: auto; }
+  .dw .plain { all: unset; box-sizing: border-box; height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; }
+  .dw .plain:hover { background: var(--head); }
+  @media (max-width: 640px) {
+    .kidsp .scroll { overflow: visible; }
+    .kidsp table, .kidsp tbody { display: block; }
+    .kidsp thead, .kidsp tbody td.action { display: none; }
+    .kidsp tbody tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 6px; padding: 14px 36px 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .kidsp tbody tr:last-child { border-bottom: 0; }
+    .kidsp tbody tr::after { content: ""; position: absolute; right: 20px; top: 50%; width: 7px; height: 7px; border-right: 2px solid #A9B1AB; border-top: 2px solid #A9B1AB; transform: translateY(-50%) rotate(45deg); }
+    .kidsp tbody :is(td, th) { display: block; padding: 0 !important; border: 0; text-align: left; }
+    .kidsp tbody th { grid-area: 1 / 1 / 2 / 3; font-size: 15px; line-height: 22px; font-weight: 600; }
+    .kidsp tbody td.gender { grid-area: 2 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .kidsp tbody td.dob { grid-area: 2 / 2; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .kidsp tbody td.dob::before { content: "·"; margin-right: 6px; }
+    .kidsp .card-head { flex-wrap: nowrap; }
+  }
+  /* Phone tidy-up: shorter entries, status on the same line as the grey details */
+  @media (max-width: 640px) {
+    .apps tbody tr, .docs tbody tr, .inv tbody tr { grid-template-columns: auto 1fr auto; gap: 2px 6px; }
+    .apps tbody th, .docs tbody th { grid-area: 1 / 1 / 2 / 4; }
+    .apps tbody td.child, .docs tbody td.child { grid-area: 2 / 1; }
+    .apps tbody td.year { grid-area: 2 / 2; }
+    .apps tbody td.year::before { content: "·"; margin-right: 6px; }
+    .apps tbody td.status, .apps tbody tr.nostatus td.view { grid-area: 2 / 3; align-self: auto; text-align: right; line-height: 18px; }
+    .docs tbody td.asked { grid-area: 2 / 2; }
+    .docs tbody td.asked::before { content: "·"; margin-right: 6px; }
+    .docs tbody td.prog { grid-area: 3 / 1 / 4 / 4; }
+    .docs tbody td.status { grid-area: 2 / 3; align-self: auto; text-align: right; line-height: 18px; }
+    .inv tbody td.charge { grid-area: 1 / 1 / 2 / 3; }
+    .inv tbody th { grid-area: 2 / 1; white-space: nowrap; }
+    .inv tbody td.date { min-width: 0; }
+    .inv tbody td.date { grid-area: 2 / 2; }
+    .inv tbody td.date::before { content: "·  Due "; white-space: pre; }
+    .inv tbody td.amount { grid-area: 1 / 3; }
+    .inv tbody td.status { grid-area: 2 / 3; line-height: 18px; }
+  }
+  @media (max-width: 370px) {
+    .inv tbody td.date { grid-area: 3 / 1 / 4 / 3; }
+    .inv tbody td.date::before { content: "Due "; }
+    .inv tbody td.status { grid-area: 2 / 3 / 4 / 4; align-self: end; }
+  }
+  .todo, .primary > .card { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .todo { animation-delay: 0.28s; }
+
+  /* One file: the menu switches between the pages */
+  .page { display: none; scroll-margin-top: 100vh; }
+  .page:target, .page:has(:target), body:not(:has(.page:target, .page :target)) #home { display: flex; }
+  body:has(#home:target, #home :target) .menu a[href="#home"],
+  body:has(#donations:target, #donations :target) .menu a[href="#donations"],
+  body:has(#subscriptions:target, #subscriptions :target) .menu a[href="#subscriptions"],
+  body:has(#tax-receipts:target, #tax-receipts :target) .menu a[href="#tax-receipts"],
+  body:has(#verification:target, #verification :target) .menu a[href="#verification"],
+  body:has(#children:target, #children :target) .menu a[href="#children"],
+  body:has(#applications:target, #applications :target) .menu a[href="#applications"],
+  body:has(#invoices:target, #invoices :target) .menu a[href="#invoices"],
+  body:has(#requested-documents:target, #requested-documents :target) .menu a[href="#requested-documents"],
+  body:has(#direct-withdrawal:target, #direct-withdrawal :target) .menu a[href="#direct-withdrawal"],
+  body:not(:has(.page:target, .page :target)) .menu a[href="#home"] { background: var(--green-tint); color: var(--green-dark); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="logo" href="#home" aria-label="Overview"><img src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada"></a>
+    <div class="header-end">
+      <details class="bell">
+        <summary aria-label="Notifications">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg>
+          <span class="badge b2">5</span><span class="badge b1">4</span><span class="badge b0">3</span>
+        </summary>
+        <div class="bell-panel">
+          <div class="bell-head">Notifications</div>
+          <a class="note n369562" href="#confirm"><strong>Confirm a $75 donation</strong><span>Kiosk at MAC Rahma Mosque, Nov 7, 2026</span></a>
+          <a class="note n361735" href="#confirm"><strong>Confirm a $60 donation</strong><span>Kiosk at MAC National, Sep 12, 2026</span></a>
+          <a class="note" href="#home"><strong>January tuition is due</strong><span>$850 for 2 children, due Jan 1, 2027</span></a>
+          <a class="note" href="#home"><strong>Upload an immunization record</strong><span>Requested for Maryam on Dec 2, 2026</span></a>
+          <a class="note" href="#home"><strong>Field trip invite for Yusuf</strong><span>Telus World of Science, Jan 22, 2027</span></a>
+          <p class="caught">Nothing needs your attention</p>
+        </div>
+      </details>
+      <label class="acc-open" for="menu-toggle" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span class="avatar" aria-hidden="true">OE</span></label>
+      <details class="account-menu">
+        <summary aria-label="Your account, Othman Elkadri"><span class="avatar" aria-hidden="true">OE</span><span class="acc-name">Othman Elkadri</span><svg class="acc-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="account-panel">
+          <div class="account-who"><strong>Othman Elkadri</strong></div>
+          <a href="#">Edit profile</a>
+          <div class="lang-row">
+            <label for="lang">Language</label>
+            <select id="lang" name="lang">
+              <option value="en" selected>English</option>
+              <option value="fr" lang="fr">Français</option>
+            </select>
+          </div>
+          <a href="#">Sign out</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="menu">
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Show menu">
+    <label class="menu-backdrop" for="menu-toggle" aria-hidden="true"></label>
+    <nav aria-label="Main" onclick="if(event.target.closest('a'))document.getElementById('menu-toggle').checked=false">
+      <div class="menu-head"><span class="menu-who"><span class="avatar" aria-hidden="true">OE</span>Othman Elkadri</span><label class="menu-close" for="menu-toggle" aria-label="Close menu">&times;</label></div>
+      <ul>
+        <li><a href="#home"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</a></li>
+      </ul>
+      <p class="group">Giving</p>
+      <ul>
+        <li><a href="#donations"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Donations</a></li>
+        <li><a href="#subscriptions"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Subscriptions</a></li>
+        <li><a href="#"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Pledges</a></li>
+        <li><a href="#tax-receipts"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2v20l2.5-1.5L10 22l2-1.5 2 1.5 2.500-1.500L19 22V2l-2.500 1.500L14 2l-2 1.500L10 2 7.500 3.500Z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h3"/></svg>Tax receipts</a></li>
+        <li><a href="#verification"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.500 7.500-7.660 8.950a1 1 0 0 1-.670-.010C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.240-2.720a1.170 1.170 0 0 1 1.520 0C14.510 3.810 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Verification</a></li>
+      </ul>
+      <p class="group">Registration</p>
+      <ul>
+        <li><a href="#children"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4.500a4 4 0 0 1 0 7"/><path d="M22 21a7 7 0 0 0-4-6.300"/></svg>Children</a></li>
+        <li><a href="#applications"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Applications</a></li>
+        <li><a href="#invoices"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>Invoices</a></li>
+        <li><a href="#requested-documents"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.900a2 2 0 0 1-1.690-.900L9.600 3.900A2 2 0 0 0 7.930 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3-3 3 3"/></svg>Requested documents</a></li>
+        <li><a href="#direct-withdrawal"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/></svg>Direct withdrawal</a></li>
+      </ul>
+      <ul class="account">
+        <li><a href="#"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Edit profile</a></li>
+        <li class="signout"><a href="#"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</a></li>
+      </ul>
+      <div class="lang-row menu-lang">
+        <label for="lang-m">Language</label>
+        <select id="lang-m" name="lang">
+          <option value="en" selected>English</option>
+          <option value="fr" lang="fr">Français</option>
+        </select>
+      </div>
+    </nav>
+  </div>
+  <div class="primary page" id="home">
+    <div class="greeting">
+      <h1>Assalamu alaikum, Othman</h1>
+      <p>An overview of your MAC account.</p>
+    </div>
+
+    <ul class="kpis" aria-label="Your account at a glance">
+      <li><span class="label">Total donated in 2026</span><span class="figure">$1,240</span><span class="sub">$1,180 in 2025</span></li>
+      <li><span class="label">Recurring giving</span><span class="figure">$50 <small>/ month</small></span><span class="sub">Next on Jan 1, 2027</span></li>
+      <li><span class="label">Invoices to pay</span><span class="figure">$135</span><span class="sub">Due Jan 1, 2027</span></li>
+      <li><span class="label">Applications in review</span><span class="figure">2</span><span class="sub">2027-28 school year</span></li>
+    </ul>
+
+    <section class="attn" aria-labelledby="attn-title">
+      <h2 id="attn-title">Needs your attention</h2>
+      <ul>
+        <li class="v-item"><div class="what"><strong>2 donations to verify</strong><span>Made at a kiosk with your email</span></div><a class="go-link" href="#verification">Verify</a></li>
+        <li><div class="what"><strong>$135 to pay</strong><span>2 unpaid invoices, due Jan 1, 2027</span></div><a class="go-link" href="#invoices">View invoices</a></li>
+        <li><div class="what"><strong>2 documents needed</strong><span>Immunization record and birth certificate</span></div><a class="go-link" href="#requested-documents">Upload</a></li>
+      </ul>
+    </section>
+
+    <section class="card recent acts">
+      <div class="card-head">
+        <h2>Recent activity</h2>
+        
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="when">Date</th>
+              <th scope="col" class="ref">Reference</th>
+              <th scope="col" class="type">Type</th>
+              <th scope="col" style="width: 34%">Details</th>
+              <th scope="col" class="for">Related to</th>
+              <th scope="col" class="amount">Amount</th>
+              <th scope="col" class="go"><span class="sr">Open</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="when">Dec 5, 2026</td><td class="ref">372849</td><td class="type">Donation</td><th scope="row"><a class="row-link" href="#donations">MAC National</a><span class="more">Online</span></th><td class="for">General donation</td><td class="amount">$100</td><td class="go"><a class="go-link" href="#donations" aria-label="View donation, MAC National">View</a></td></tr>
+            <tr><td class="when">Dec 3, 2026</td><td class="ref">5012</td><td class="type">Application</td><th scope="row"><a class="row-link" href="#applications">MAC Islamic School, Grade 5</a></th><td class="for">Yusuf Elkadri</td><td class="amount"><span class="none">&ndash;</span></td><td class="go"><a class="go-link" href="#applications" aria-label="View application, MAC Islamic School, Grade 5">View</a></td></tr>
+            <tr><td class="when">Dec 3, 2026</td><td class="ref">5013</td><td class="type">Application</td><th scope="row"><a class="row-link" href="#applications">MAC Islamic School, Grade 2</a></th><td class="for">Maryam Elkadri</td><td class="amount"><span class="none">&ndash;</span></td><td class="go"><a class="go-link" href="#applications" aria-label="View application, MAC Islamic School, Grade 2">View</a></td></tr>
+            <tr><td class="when">Dec 2, 2026</td><td class="ref">802</td><td class="type">Document</td><th scope="row"><a class="row-link" href="#requested-documents">Immunization record</a></th><td class="for">Maryam Elkadri</td><td class="amount"><span class="none">&ndash;</span></td><td class="go"><a class="go-link" href="#requested-documents" aria-label="View document, Immunization record">View</a></td></tr>
+            <tr><td class="when">Dec 2, 2026</td><td class="ref">801</td><td class="type">Document</td><th scope="row"><a class="row-link" href="#requested-documents">Birth certificate</a></th><td class="for">Yusuf Elkadri</td><td class="amount"><span class="none">&ndash;</span></td><td class="go"><a class="go-link" href="#requested-documents" aria-label="View document, Birth certificate">View</a></td></tr>
+            <tr><td class="when">Dec 1, 2026</td><td class="ref">372311</td><td class="type">Donation</td><th scope="row"><a class="row-link" href="#donations">MAC Islamic Centre Edmonton</a><span class="more">Online</span></th><td class="for">Centre operations</td><td class="amount">$50</td><td class="go"><a class="go-link" href="#donations" aria-label="View donation, MAC Islamic Centre Edmonton">View</a></td></tr>
+            <tr><td class="when">Dec 1, 2026</td><td class="ref">48214</td><td class="type">Invoice</td><th scope="row"><a class="row-link" href="#invoices">MAC Raheeq Institute - Programs</a><span class="more">Application fee</span></th><td class="for">Maryam Elkadri</td><td class="amount">$150</td><td class="go"><a class="go-link" href="#invoices" aria-label="View invoice, MAC Raheeq Institute - Programs">View</a></td></tr>
+            <tr><td class="when">Nov 18, 2026</td><td class="ref">370904</td><td class="type">Donation</td><th scope="row"><a class="row-link" href="#donations">Zakat House of Canada</a><span class="more">Interac e-Transfer</span></th><td class="for">Zakat</td><td class="amount">$250</td><td class="go"><a class="go-link" href="#donations" aria-label="View donation, Zakat House of Canada">View</a></td></tr>
+            <tr><td class="when">Nov 7, 2026</td><td class="ref">369562</td><td class="type">Donation</td><th scope="row"><a class="row-link" href="#verification">MAC Rahma Mosque</a><span class="more">Kiosk</span></th><td class="for">Friday collection</td><td class="amount">$75</td><td class="go"><a class="go-link" href="#verification" aria-label="View donation, MAC Rahma Mosque">View</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="primary page" id="donations">
+    <div class="greeting">
+      <h1>Donations</h1>
+      <p>Thank you for supporting your MAC community.</p>
+    </div>
+
+    <ul class="kpis" aria-label="Your giving at a glance">
+      <li><span class="label">Total donated in 2026</span><span class="figure">$1,240</span><span class="sub">$1,180 in 2025</span></li>
+      <li><span class="label">Recurring giving</span><span class="figure">$50 <small>/ month</small></span><span class="sub">Next on Jan 1, 2027</span></li>
+      <li><span class="label">Donations this year</span><span class="figure">18</span><span class="sub">12 of them recurring</span></li>
+      <li><span class="label">Last donation</span><span class="figure">$100</span><span class="sub">Dec 5, 2026, online</span></li>
+    </ul>
+
+    <div class="verify-link">
+      <p><strong>2 donations need your confirmation</strong><span>Made at a kiosk with your email</span></p>
+      <a class="act main" href="#verification">Verify now</a>
+    </div>
+
+    <section class="card recent gifts">
+      <div class="card-head">
+        <div class="head-text">
+          <h2>Donations</h2>
+          <p class="chosen"><span class="cp-m1">Last month</span><span class="cp-m3">Last 3 months</span><span class="cp-m6">Last 6 months</span><span class="cp-ytd">Year to date</span><span class="cp-custom">Custom dates</span><span class="dot">&middot;</span><span class="cs-all">All sources</span><span class="cs-kiosk">Kiosk</span><span class="cs-online">Online</span><span class="cs-pos">POS Machine</span><span class="cs-interac">Interac e-Transfer</span></p>
+        </div>
+        <button type="button" class="filter-button" popovertarget="filters" aria-label="Filter donations"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg></button>
+        <div class="filters" id="filters" popover>
+          <p class="sheet-title">Filter donations</p>
+          <span class="sheet-label">Period</span>
+          <select id="period" name="period" aria-label="Period">
+            <option value="m1">Last month</option>
+            <option value="m3" selected>Last 3 months</option>
+            <option value="m6">Last 6 months</option>
+            <option value="ytd">Year to date</option>
+            <option value="custom">Custom</option>
+          </select>
+          <span class="sheet-label">Source</span>
+          <select id="method" name="method" aria-label="Source">
+            <option value="all" selected>All sources</option>
+            <option value="kiosk">Kiosk</option>
+            <option value="online">Online</option>
+            <option value="pos">POS Machine</option>
+            <option value="interac">Interac e-Transfer</option>
+          </select>
+          <button type="button" class="sheet-done" popovertarget="filters" popovertargetaction="hide">Show donations</button>
+        </div>
+      </div>
+      <div class="custom-range">
+        <label>From <input type="date" value="2026-01-01"></label>
+        <label>To <input type="date" value="2026-12-11"></label>
+        <a class="apply" href="#">Apply</a>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Donation ID</th>
+              <th scope="col" style="width: 22%">Institution</th>
+              <th scope="col">Campaign</th>
+              <th scope="col">Source</th>
+              <th scope="col">Interval</th>
+              <th scope="col" class="amount">Donation amount</th>
+              <th scope="col" class="date">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="d372849" class="r1" data-method="online"><td class="id">372849</td><th scope="row"><button type="button" class="open" popovertarget="p372849" aria-label="Details of donation 372849">MAC National</button></th><td class="nw">General donation</td><td class="nw">Online</td><td class="nw">One time</td><td class="amount">$100</td><td class="date">Dec 5, 2026</td></tr>
+            <tr id="d372311" class="r1" data-method="online"><td class="id">372311</td><th scope="row"><button type="button" class="open" popovertarget="p372311" aria-label="Details of donation 372311">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Dec 1, 2026</td></tr>
+            <tr id="d370904" class="r1" data-method="interac"><td class="id">370904</td><th scope="row"><button type="button" class="open" popovertarget="p370904" aria-label="Details of donation 370904">Zakat House of Canada</button></th><td class="nw">Zakat</td><td class="nw">Interac e-Transfer</td><td class="nw">One time</td><td class="amount">$250</td><td class="date">Nov 18, 2026</td></tr>
+            <tr id="d369562" class="r3" data-method="kiosk"><td class="id">369562</td><th scope="row"><button type="button" class="open" popovertarget="p369562" aria-label="Details of donation 369562">MAC Rahma Mosque</button></th><td class="nw">Friday collection</td><td class="nw">Kiosk</td><td class="nw">One time</td><td class="amount">$75</td><td class="date">Nov 7, 2026</td></tr>
+            <tr id="d368877" class="r3" data-method="online"><td class="id">368877</td><th scope="row"><button type="button" class="open" popovertarget="p368877" aria-label="Details of donation 368877">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Nov 1, 2026</td></tr>
+            <tr id="d364120" class="r3" data-method="online"><td class="id">364120</td><th scope="row"><button type="button" class="open" popovertarget="p364120" aria-label="Details of donation 364120">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Oct 1, 2026</td></tr>
+            <tr id="d361735" class="r3" data-method="kiosk"><td class="id">361735</td><th scope="row"><button type="button" class="open" popovertarget="p361735" aria-label="Details of donation 361735">MAC National</button></th><td class="nw">Friday collection</td><td class="nw">Kiosk</td><td class="nw">One time</td><td class="amount">$60</td><td class="date">Sep 12, 2026</td></tr>
+            <tr id="d360418" class="r6" data-method="online"><td class="id">360418</td><th scope="row"><button type="button" class="open" popovertarget="p360418" aria-label="Details of donation 360418">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Sep 1, 2026</td></tr>
+            <tr id="d355902" class="r6" data-method="online"><td class="id">355902</td><th scope="row"><button type="button" class="open" popovertarget="p355902" aria-label="Details of donation 355902">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Aug 1, 2026</td></tr>
+            <tr id="d351277" class="r6" data-method="online"><td class="id">351277</td><th scope="row"><button type="button" class="open" popovertarget="p351277" aria-label="Details of donation 351277">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Jul 1, 2026</td></tr>
+            <tr id="d349630" class="r6" data-method="pos"><td class="id">349630</td><th scope="row"><button type="button" class="open" popovertarget="p349630" aria-label="Details of donation 349630">MAC Rahma Mosque</button></th><td class="nw">General donation</td><td class="nw">POS Machine</td><td class="nw">One time</td><td class="amount">$40</td><td class="date">Jun 20, 2026</td></tr>
+            <tr id="d347015" class="ry" data-method="online"><td class="id">347015</td><th scope="row"><button type="button" class="open" popovertarget="p347015" aria-label="Details of donation 347015">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Jun 1, 2026</td></tr>
+            <tr id="d342388" class="ry" data-method="online"><td class="id">342388</td><th scope="row"><button type="button" class="open" popovertarget="p342388" aria-label="Details of donation 342388">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">May 1, 2026</td></tr>
+            <tr id="d337641" class="ry" data-method="online"><td class="id">337641</td><th scope="row"><button type="button" class="open" popovertarget="p337641" aria-label="Details of donation 337641">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Apr 1, 2026</td></tr>
+            <tr id="d334972" class="ry" data-method="interac"><td class="id">334972</td><th scope="row"><button type="button" class="open" popovertarget="p334972" aria-label="Details of donation 334972">Zakat House of Canada</button></th><td class="nw">Zakat</td><td class="nw">Interac e-Transfer</td><td class="nw">One time</td><td class="amount">$115</td><td class="date">Mar 14, 2026</td></tr>
+            <tr id="d332806" class="ry" data-method="online"><td class="id">332806</td><th scope="row"><button type="button" class="open" popovertarget="p332806" aria-label="Details of donation 332806">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Mar 1, 2026</td></tr>
+            <tr id="d328153" class="ry" data-method="online"><td class="id">328153</td><th scope="row"><button type="button" class="open" popovertarget="p328153" aria-label="Details of donation 328153">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Feb 1, 2026</td></tr>
+            <tr id="d323490" class="ry" data-method="online"><td class="id">323490</td><th scope="row"><button type="button" class="open" popovertarget="p323490" aria-label="Details of donation 323490">MAC Islamic Centre Edmonton</button></th><td class="nw">Centre operations</td><td class="nw">Online</td><td class="nw">Monthly</td><td class="amount">$50</td><td class="date">Jan 1, 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div popover id="p372849" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p372849" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$100</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC National</dd></div>
+          <div><dt>Campaign</dt><dd>General donation</dd></div>
+          <div><dt>Date</dt><dd>Dec 5, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>One time</dd></div>
+          <div><dt>Donation ID</dt><dd>372849</dd></div>
+        </dl>
+      </div>
+      <div popover id="p372311" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p372311" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Dec 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>372311</dd></div>
+        </dl>
+      </div>
+      <div popover id="p370904" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p370904" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$250</p>
+        <dl>
+          <div><dt>Institution</dt><dd>Zakat House of Canada</dd></div>
+          <div><dt>Campaign</dt><dd>Zakat</dd></div>
+          <div><dt>Date</dt><dd>Nov 18, 2026</dd></div>
+          <div><dt>Source</dt><dd>Interac e-Transfer</dd></div>
+          <div><dt>Interval</dt><dd>One time</dd></div>
+          <div><dt>Donation ID</dt><dd>370904</dd></div>
+        </dl>
+      </div>
+      <div popover id="p369562" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p369562" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$75</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Rahma Mosque</dd></div>
+          <div><dt>Campaign</dt><dd>Friday collection</dd></div>
+          <div><dt>Date</dt><dd>Nov 7, 2026</dd></div>
+          <div><dt>Source</dt><dd>Kiosk</dd></div>
+          <div><dt>Interval</dt><dd>One time</dd></div>
+          <div><dt>Donation ID</dt><dd>369562</dd></div>
+        </dl>
+      </div>
+      <div popover id="p368877" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p368877" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Nov 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>368877</dd></div>
+        </dl>
+      </div>
+      <div popover id="p364120" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p364120" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Oct 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>364120</dd></div>
+        </dl>
+      </div>
+      <div popover id="p361735" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p361735" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$60</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC National</dd></div>
+          <div><dt>Campaign</dt><dd>Friday collection</dd></div>
+          <div><dt>Date</dt><dd>Sep 12, 2026</dd></div>
+          <div><dt>Source</dt><dd>Kiosk</dd></div>
+          <div><dt>Interval</dt><dd>One time</dd></div>
+          <div><dt>Donation ID</dt><dd>361735</dd></div>
+        </dl>
+      </div>
+      <div popover id="p360418" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p360418" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Sep 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>360418</dd></div>
+        </dl>
+      </div>
+      <div popover id="p355902" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p355902" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Aug 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>355902</dd></div>
+        </dl>
+      </div>
+      <div popover id="p351277" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p351277" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Jul 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>351277</dd></div>
+        </dl>
+      </div>
+      <div popover id="p349630" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p349630" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$40</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Rahma Mosque</dd></div>
+          <div><dt>Campaign</dt><dd>General donation</dd></div>
+          <div><dt>Date</dt><dd>Jun 20, 2026</dd></div>
+          <div><dt>Source</dt><dd>POS Machine</dd></div>
+          <div><dt>Interval</dt><dd>One time</dd></div>
+          <div><dt>Donation ID</dt><dd>349630</dd></div>
+        </dl>
+      </div>
+      <div popover id="p347015" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p347015" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Jun 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>347015</dd></div>
+        </dl>
+      </div>
+      <div popover id="p342388" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p342388" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>May 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>342388</dd></div>
+        </dl>
+      </div>
+      <div popover id="p337641" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p337641" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Apr 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>337641</dd></div>
+        </dl>
+      </div>
+      <div popover id="p334972" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p334972" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$115</p>
+        <dl>
+          <div><dt>Institution</dt><dd>Zakat House of Canada</dd></div>
+          <div><dt>Campaign</dt><dd>Zakat</dd></div>
+          <div><dt>Date</dt><dd>Mar 14, 2026</dd></div>
+          <div><dt>Source</dt><dd>Interac e-Transfer</dd></div>
+          <div><dt>Interval</dt><dd>One time</dd></div>
+          <div><dt>Donation ID</dt><dd>334972</dd></div>
+        </dl>
+      </div>
+      <div popover id="p332806" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p332806" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Mar 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>332806</dd></div>
+        </dl>
+      </div>
+      <div popover id="p328153" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p328153" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Feb 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>328153</dd></div>
+        </dl>
+      </div>
+      <div popover id="p323490" class="detail">
+        <div class="detail-head"><h3>Donation details</h3><button type="button" class="close" popovertarget="p323490" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50</p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Campaign</dt><dd>Centre operations</dd></div>
+          <div><dt>Date</dt><dd>Jan 1, 2026</dd></div>
+          <div><dt>Source</dt><dd>Online</dd></div>
+          <div><dt>Interval</dt><dd>Monthly</dd></div>
+          <div><dt>Donation ID</dt><dd>323490</dd></div>
+        </dl>
+      </div>
+      <div class="card-foot">
+        <span class="count c-m1-all">3 donations, $400</span>
+        <span class="count c-m1-kiosk">No donations match these filters</span>
+        <span class="count c-m1-online">2 donations, $150</span>
+        <span class="count c-m1-pos">No donations match these filters</span>
+        <span class="count c-m1-interac">1 donation, $250</span>
+        <span class="count c-m3-all">7 donations, $635</span>
+        <span class="count c-m3-kiosk">2 donations, $135</span>
+        <span class="count c-m3-online">4 donations, $250</span>
+        <span class="count c-m3-pos">No donations match these filters</span>
+        <span class="count c-m3-interac">1 donation, $250</span>
+        <span class="count c-m6-all">11 donations, $825</span>
+        <span class="count c-m6-kiosk">2 donations, $135</span>
+        <span class="count c-m6-online">7 donations, $400</span>
+        <span class="count c-m6-pos">1 donation, $40</span>
+        <span class="count c-m6-interac">1 donation, $250</span>
+        <span class="count c-ytd-all">18 donations, $1,240</span>
+        <span class="count c-ytd-kiosk">2 donations, $135</span>
+        <span class="count c-ytd-online">13 donations, $700</span>
+        <span class="count c-ytd-pos">1 donation, $40</span>
+        <span class="count c-ytd-interac">2 donations, $365</span>
+        <span class="count c-custom-all">18 donations, $1,240</span>
+        <span class="count c-custom-kiosk">2 donations, $135</span>
+        <span class="count c-custom-online">13 donations, $700</span>
+        <span class="count c-custom-pos">1 donation, $40</span>
+        <span class="count c-custom-interac">2 donations, $365</span>
+        <a class="history" href="#">View all history</a>
+      </div>
+      <div class="missing-row">
+        <p>Can't find a donation in this list?</p>
+        <a class="report" href="#">Report missing donation</a>
+      </div>
+    </section>
+  </div>
+  <div class="primary page" id="subscriptions">
+    <div class="greeting">
+      <h1>Subscriptions</h1>
+      <p>Donations that repeat automatically until you cancel them.</p>
+    </div>
+
+    <ul class="kpis three" aria-label="Your subscriptions at a glance">
+      <li><span class="label">Recurring giving</span><span class="figure">$50 <small>/ month</small></span><span class="sub">1 active subscription</span></li>
+      <li><span class="label">Next payment</span><span class="figure">Jan 1, 2027</span><span class="sub">$50 to MAC Islamic Centre Edmonton</span></li>
+      <li><span class="label">Given by subscription in 2026</span><span class="figure">$600</span><span class="sub">12 payments</span></li>
+    </ul>
+
+    <section class="card recent subs">
+      <div class="card-head">
+        <h2>Your subscriptions</h2>
+        <div class="filters">
+          <select id="status" name="status" aria-label="Status">
+            <option value="any" selected>All subscriptions</option>
+            <option value="active">Active</option>
+            <option value="ended">Ended</option>
+          </select>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Sub ID</th>
+              <th scope="col" style="width: 30%">Institution</th>
+              <th scope="col" class="amount">Amount</th>
+              <th scope="col">Frequency</th>
+              <th scope="col">Started</th>
+              <th scope="col">Next payment</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="amount"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Action</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="active"><td class="id">1041</td><th scope="row"><button type="button" class="open" popovertarget="s1041" aria-label="Details of subscription 1041">MAC Islamic Centre Edmonton</button></th><td class="amount">$50</td><td class="freq">Monthly</td><td class="started">Jan 1, 2026</td><td class="next">Jan 1, 2027</td><td class="status"><span class="state active">Active</span></td><td class="action"><a class="cancel" href="#">Cancel</a></td></tr>
+            <tr class="ended"><td class="id">877</td><th scope="row"><button type="button" class="open" popovertarget="s877" aria-label="Details of subscription 877">Zakat House of Canada</button></th><td class="amount">$20</td><td class="freq">Monthly</td><td class="started">Mar 1, 2025</td><td class="next">Ended Dec 1, 2025</td><td class="status"><span class="state ended">Ended</span></td><td class="action"></td></tr>
+            <tr class="ended"><td class="id">38</td><th scope="row"><button type="button" class="open" popovertarget="s38" aria-label="Details of subscription 38">MAC Rahma Mosque</button></th><td class="amount">$25</td><td class="freq">Monthly</td><td class="started">Mar 16, 2024</td><td class="next">Ended Aug 6, 2024</td><td class="status"><span class="state ended">Ended</span></td><td class="action"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div popover id="s1041" class="detail">
+        <div class="detail-head"><h3>Subscription details</h3><button type="button" class="close" popovertarget="s1041" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$50 <small>/ month</small></p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Islamic Centre Edmonton</dd></div>
+          <div><dt>Status</dt><dd>Active</dd></div>
+          <div><dt>Frequency</dt><dd>Monthly</dd></div>
+          <div><dt>Started</dt><dd>Jan 1, 2026</dd></div>
+          <div><dt>Next payment</dt><dd>Jan 1, 2027</dd></div>
+          <div><dt>Sub ID</dt><dd>1041</dd></div>
+        </dl>
+        <a class="cancel-full" href="#">Cancel subscription</a>
+      </div>
+      <div popover id="s877" class="detail">
+        <div class="detail-head"><h3>Subscription details</h3><button type="button" class="close" popovertarget="s877" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$20 <small>/ month</small></p>
+        <dl>
+          <div><dt>Institution</dt><dd>Zakat House of Canada</dd></div>
+          <div><dt>Status</dt><dd>Ended</dd></div>
+          <div><dt>Frequency</dt><dd>Monthly</dd></div>
+          <div><dt>Started</dt><dd>Mar 1, 2025</dd></div>
+          <div><dt>Ended</dt><dd>Dec 1, 2025</dd></div>
+          <div><dt>Sub ID</dt><dd>877</dd></div>
+        </dl>
+      </div>
+      <div popover id="s38" class="detail">
+        <div class="detail-head"><h3>Subscription details</h3><button type="button" class="close" popovertarget="s38" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$25 <small>/ month</small></p>
+        <dl>
+          <div><dt>Institution</dt><dd>MAC Rahma Mosque</dd></div>
+          <div><dt>Status</dt><dd>Ended</dd></div>
+          <div><dt>Frequency</dt><dd>Monthly</dd></div>
+          <div><dt>Started</dt><dd>Mar 16, 2024</dd></div>
+          <div><dt>Ended</dt><dd>Aug 6, 2024</dd></div>
+          <div><dt>Sub ID</dt><dd>38</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+  <div class="primary page" id="tax-receipts">
+    <div class="greeting">
+      <h1>Tax receipts</h1>
+      <p>Your official receipts for income tax, one for each year.</p>
+    </div>
+
+    <div class="pair">
+      <section class="card ready">
+        <div class="ready-top">
+          <span class="ready-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg>
+          </span>
+          <div>
+            <h2>Your 2025 tax receipt is ready</h2>
+            <span class="sub">Official PDF</span>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Eligible amount</dt><dd>$1,180</dd></div>
+          <div><dt>Receipt number</dt><dd>TR-000175447</dd></div>
+          <div><dt>Issued</dt><dd>Feb 12, 2026</dd></div>
+        </dl>
+        <a class="download" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download receipt</a>
+      </section>
+
+      <section class="card current">
+        <div>
+          <h2>2026 so far</h2>
+          <span class="sub">Not issued yet</span>
+        </div>
+        <span class="figure">$1,240</span>
+        <p>Your official 2026 receipt will be available here when it is ready.</p>
+      </section>
+    </div>
+
+    <section class="card recent receipts">
+      <div class="card-head">
+        <h2>All receipts</h2>
+        <div class="filters">
+          <select id="year" name="year" aria-label="Tax year">
+            <option value="all" selected>All years</option>
+            <option value="y2025">2025</option>
+            <option value="y2024">2024</option>
+            <option value="y2023">2023</option>
+          </select>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 16%">Tax year</th>
+              <th scope="col" style="width: 26%">Receipt number</th>
+              <th scope="col" style="width: 20%">Issued</th>
+              <th scope="col" class="amount" style="width: 18%">Eligible amount</th>
+              <th scope="col" class="amount" style="width: 20%">Receipt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-year="2025"><td class="year">2025</td><td class="num">TR-000175447</td><td class="issued">Feb 12, 2026</td><td class="amount">$1,180</td><td class="action"><a class="get" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download PDF</a></td></tr>
+            <tr data-year="2024"><td class="year">2024</td><td class="num">TR-000131209</td><td class="issued">Feb 10, 2025</td><td class="amount">$960</td><td class="action"><a class="get" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download PDF</a></td></tr>
+            <tr data-year="2023"><td class="year">2023</td><td class="num">TR-000098814</td><td class="issued">Feb 14, 2024</td><td class="amount">$725</td><td class="action"><a class="get" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download PDF</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="missing-row">
+        <p>Something wrong or missing on a receipt?</p>
+        <a class="report" href="#">Get help with a receipt</a>
+      </div>
+    </section>
+  </div>
+  <div class="primary page" id="verification">
+    <div class="greeting">
+      <h1>Verification</h1>
+      <p>Confirm the kiosk donations that were made with your email, so only your own giving is on your record.</p>
+    </div>
+
+    <section class="card recent vcard" id="confirm">
+      <div class="card-head">
+        <h2>Waiting for your answer</h2>
+      </div>
+      <p class="why">When someone donates at a kiosk, the donation is matched to an account by the email typed on the screen. A typing mistake can send it to the wrong person, so the first time a card is used we check with you before adding the donation to your record and your tax receipt.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Donation ID</th>
+              <th scope="col" style="width: 30%">Institution</th>
+              <th scope="col">Source</th>
+              <th scope="col" class="amount">Donation amount</th>
+              <th scope="col" class="date">Date</th>
+              <th scope="col" class="answer">Is it yours?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="id">369562</td><th scope="row">MAC Rahma Mosque</th><td class="src">Kiosk</td><td class="amount">$75</td><td class="date">Nov 7, 2026</td><td class="answer"><input type="radio" name="v369562" id="y369562"><input type="radio" name="v369562" id="n369562"><div class="ask"><label class="yes" for="y369562">Yes, it's mine</label><label class="no" for="n369562">Not mine</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">Removed from your account</span></td></tr>
+            <tr><td class="id">361735</td><th scope="row">MAC National</th><td class="src">Kiosk</td><td class="amount">$60</td><td class="date">Sep 12, 2026</td><td class="answer"><input type="radio" name="v361735" id="y361735"><input type="radio" name="v361735" id="n361735"><div class="ask"><label class="yes" for="y361735">Yes, it's mine</label><label class="no" for="n361735">Not mine</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">Removed from your account</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="all-done"><strong>Nothing is waiting for you</strong>Thank you. We will only ask again if a new card is used with your email.</div>
+  </div>
+  <div class="primary page" id="children">
+    <div class="greeting">
+      <h1>Children</h1>
+      <p>The children on your account. Add a child before you apply to a program for them.</p>
+    </div>
+
+    <section class="card recent kidsp">
+      <div class="card-head">
+        <h2>Your children</h2>
+        <button type="button" class="add-child" popovertarget="kid-new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a child</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 40%">Name</th>
+              <th scope="col">Gender</th>
+              <th scope="col">Date of birth</th>
+              <th scope="col"><span class="sr">Edit</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><button type="button" class="open" popovertarget="kid-1" aria-label="Edit Yusuf Elkadri">Yusuf Elkadri</button></th><td class="gender">Male</td><td class="dob">Mar 14, 2017</td><td class="action"><button type="button" popovertarget="kid-1">Edit</button></td></tr>
+            <tr><th scope="row"><button type="button" class="open" popovertarget="kid-2" aria-label="Edit Maryam Elkadri">Maryam Elkadri</button></th><td class="gender">Female</td><td class="dob">Aug 2, 2020</td><td class="action"><button type="button" popovertarget="kid-2">Edit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div popover id="kid-new" class="detail wide dw">
+        <div class="detail-head"><h3>Add a child</h3><button type="button" class="close" popovertarget="kid-new" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <form action="#" method="post">
+          <div class="fields">
+            <div class="field"><label for="kid-new-first">First name</label><input type="text" id="kid-new-first" name="first" value="" required></div>
+            <div class="field"><label for="kid-new-middle">Middle name <span class="hint">(optional)</span></label><input type="text" id="kid-new-middle" name="middle" value=""></div>
+            <div class="field"><label for="kid-new-last">Last name</label><input type="text" id="kid-new-last" name="last" value="" required></div>
+            <div class="field"><label for="kid-new-dob">Date of birth</label><input type="text" id="kid-new-dob" name="dob" placeholder="YYYY-MM-DD" value="" required></div>
+            <div class="field"><label for="kid-new-gender">Gender</label><select id="kid-new-gender" name="gender" required><option value="" selected disabled>Select</option><option>Male</option><option>Female</option></select></div>
+            <div class="field"><label for="kid-new-email">Email address <span class="hint">(optional)</span></label><input type="text" id="kid-new-email" name="email" inputmode="email"></div>
+          </div>
+          <div class="buttons"><button type="submit" class="authorize">Save child</button><button type="button" class="plain" popovertarget="kid-new" popovertargetaction="hide">Cancel</button></div>
+        </form>
+      </div>
+      <div popover id="kid-1" class="detail wide dw">
+        <div class="detail-head"><h3>Edit child</h3><button type="button" class="close" popovertarget="kid-1" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <form action="#" method="post">
+          <div class="fields">
+            <div class="field"><label for="kid-1-first">First name</label><input type="text" id="kid-1-first" name="first" value="Yusuf" required></div>
+            <div class="field"><label for="kid-1-middle">Middle name <span class="hint">(optional)</span></label><input type="text" id="kid-1-middle" name="middle" value=""></div>
+            <div class="field"><label for="kid-1-last">Last name</label><input type="text" id="kid-1-last" name="last" value="Elkadri" required></div>
+            <div class="field"><label for="kid-1-dob">Date of birth</label><input type="text" id="kid-1-dob" name="dob" placeholder="YYYY-MM-DD" value="2017-03-14" required></div>
+            <div class="field"><label for="kid-1-gender">Gender</label><select id="kid-1-gender" name="gender" required><option value="" disabled>Select</option><option selected>Male</option><option>Female</option></select></div>
+            <div class="field"><label for="kid-1-email">Email address <span class="hint">(optional)</span></label><input type="text" id="kid-1-email" name="email" inputmode="email"></div>
+          </div>
+          <div class="buttons"><button type="submit" class="authorize">Save changes</button><button type="button" class="plain" popovertarget="kid-1" popovertargetaction="hide">Cancel</button></div>
+        </form>
+      </div>
+      <div popover id="kid-2" class="detail wide dw">
+        <div class="detail-head"><h3>Edit child</h3><button type="button" class="close" popovertarget="kid-2" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <form action="#" method="post">
+          <div class="fields">
+            <div class="field"><label for="kid-2-first">First name</label><input type="text" id="kid-2-first" name="first" value="Maryam" required></div>
+            <div class="field"><label for="kid-2-middle">Middle name <span class="hint">(optional)</span></label><input type="text" id="kid-2-middle" name="middle" value=""></div>
+            <div class="field"><label for="kid-2-last">Last name</label><input type="text" id="kid-2-last" name="last" value="Elkadri" required></div>
+            <div class="field"><label for="kid-2-dob">Date of birth</label><input type="text" id="kid-2-dob" name="dob" placeholder="YYYY-MM-DD" value="2020-08-02" required></div>
+            <div class="field"><label for="kid-2-gender">Gender</label><select id="kid-2-gender" name="gender" required><option value="" disabled>Select</option><option>Male</option><option selected>Female</option></select></div>
+            <div class="field"><label for="kid-2-email">Email address <span class="hint">(optional)</span></label><input type="text" id="kid-2-email" name="email" inputmode="email"></div>
+          </div>
+          <div class="buttons"><button type="submit" class="authorize">Save changes</button><button type="button" class="plain" popovertarget="kid-2" popovertargetaction="hide">Cancel</button></div>
+        </form>
+      </div>
+    </section>
+  </div>
+  <div class="primary page" id="applications">
+    <div class="greeting">
+      <h1>Applications</h1>
+      <p>Every program you have applied to for your children, and where each application stands.</p>
+    </div>
+
+    <section class="card recent apps">
+      <div class="card-head">
+        <h2>Your applications</h2>
+        <div class="filters">
+          <select id="app-year" name="school-year" aria-label="School year">
+            <option value="all" selected>All school years</option>
+            <option value="y2027">2027-28</option>
+            <option value="y2026">2026-27</option>
+          </select>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 28%">Program name</th>
+              <th scope="col">Child name</th>
+              <th scope="col">Application date</th>
+              <th scope="col">School year</th>
+              <th scope="col">Application</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-year="2027-28"><th scope="row"><button type="button" class="open" popovertarget="a5012" aria-label="Details of the application for Yusuf Elkadri, MAC Islamic School, Grade 5">MAC Islamic School, Grade 5</button></th><td class="child">Yusuf Elkadri</td><td class="applied">Dec 3, 2026</td><td class="year">2027-28</td><td class="view"><span class="ap submitted">Submitted</span></td><td class="status"><span class="st review">In review</span></td></tr>
+            <tr data-year="2027-28"><th scope="row"><button type="button" class="open" popovertarget="a5013" aria-label="Details of the application for Maryam Elkadri, MAC Islamic School, Grade 2">MAC Islamic School, Grade 2</button></th><td class="child">Maryam Elkadri</td><td class="applied">Dec 3, 2026</td><td class="year">2027-28</td><td class="view"><span class="ap submitted">Submitted</span></td><td class="status"><span class="st review">In review</span></td></tr>
+            <tr data-year="2026-27" class="nostatus"><th scope="row"><button type="button" class="open" popovertarget="a4471" aria-label="Details of the application for Yusuf Elkadri, Weekend Quran School">Weekend Quran School</button></th><td class="child">Yusuf Elkadri</td><td class="applied">Aug 28, 2026</td><td class="year">2026-27</td><td class="view"><span class="ap abandoned">Abandoned</span></td><td class="status"><a class="again" href="#">Re-apply</a></td></tr>
+            <tr data-year="2026-27"><th scope="row"><button type="button" class="open" popovertarget="a3920" aria-label="Details of the application for Yusuf Elkadri, MAC Islamic School, Grade 4">MAC Islamic School, Grade 4</button></th><td class="child">Yusuf Elkadri</td><td class="applied">Feb 10, 2026</td><td class="year">2026-27</td><td class="view"><span class="ap submitted">Submitted</span></td><td class="status"><span class="st accepted">Accepted</span></td></tr>
+            <tr data-year="2026-27"><th scope="row"><button type="button" class="open" popovertarget="a3921" aria-label="Details of the application for Maryam Elkadri, MAC Islamic School, Grade 1">MAC Islamic School, Grade 1</button></th><td class="child">Maryam Elkadri</td><td class="applied">Feb 10, 2026</td><td class="year">2026-27</td><td class="view"><span class="ap submitted">Submitted</span></td><td class="status"><span class="st accepted">Accepted</span></td></tr>
+            <tr data-year="2026-27" class="nostatus"><th scope="row"><button type="button" class="open" popovertarget="a3655" aria-label="Details of the application for Yusuf Elkadri, Summer Camp">Summer Camp</button></th><td class="child">Yusuf Elkadri</td><td class="applied">May 4, 2026</td><td class="year">2026-27</td><td class="view"><span class="ap outdated">Out of date</span></td><td class="status"><span class="none">&ndash;</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div popover id="a5012" class="detail">
+        <div class="detail-head"><h3>Application details</h3><button type="button" class="close" popovertarget="a5012" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <dl>
+          <div><dt>Program name</dt><dd>MAC Islamic School, Grade 5</dd></div>
+          <div><dt>Child name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Application date</dt><dd>Dec 3, 2026</dd></div>
+          <div><dt>School year</dt><dd>2027-28</dd></div>
+          <div><dt>Application</dt><dd>Submitted</dd></div>
+          <div><dt>Status</dt><dd>In review</dd></div>
+        </dl>
+      </div>
+      <div popover id="a5013" class="detail">
+        <div class="detail-head"><h3>Application details</h3><button type="button" class="close" popovertarget="a5013" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <dl>
+          <div><dt>Program name</dt><dd>MAC Islamic School, Grade 2</dd></div>
+          <div><dt>Child name</dt><dd>Maryam Elkadri</dd></div>
+          <div><dt>Application date</dt><dd>Dec 3, 2026</dd></div>
+          <div><dt>School year</dt><dd>2027-28</dd></div>
+          <div><dt>Application</dt><dd>Submitted</dd></div>
+          <div><dt>Status</dt><dd>In review</dd></div>
+        </dl>
+      </div>
+      <div popover id="a4471" class="detail">
+        <div class="detail-head"><h3>Application details</h3><button type="button" class="close" popovertarget="a4471" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <dl>
+          <div><dt>Program name</dt><dd>Weekend Quran School</dd></div>
+          <div><dt>Child name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Application date</dt><dd>Aug 28, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Application</dt><dd>Abandoned</dd></div>
+          <div><dt>Status</dt><dd>&ndash;</dd></div>
+        </dl>
+        <a class="go" href="#">Re-apply</a>
+      </div>
+      <div popover id="a3920" class="detail">
+        <div class="detail-head"><h3>Application details</h3><button type="button" class="close" popovertarget="a3920" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <dl>
+          <div><dt>Program name</dt><dd>MAC Islamic School, Grade 4</dd></div>
+          <div><dt>Child name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Application date</dt><dd>Feb 10, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Application</dt><dd>Submitted</dd></div>
+          <div><dt>Status</dt><dd>Accepted</dd></div>
+        </dl>
+      </div>
+      <div popover id="a3921" class="detail">
+        <div class="detail-head"><h3>Application details</h3><button type="button" class="close" popovertarget="a3921" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <dl>
+          <div><dt>Program name</dt><dd>MAC Islamic School, Grade 1</dd></div>
+          <div><dt>Child name</dt><dd>Maryam Elkadri</dd></div>
+          <div><dt>Application date</dt><dd>Feb 10, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Application</dt><dd>Submitted</dd></div>
+          <div><dt>Status</dt><dd>Accepted</dd></div>
+        </dl>
+      </div>
+      <div popover id="a3655" class="detail">
+        <div class="detail-head"><h3>Application details</h3><button type="button" class="close" popovertarget="a3655" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <dl>
+          <div><dt>Program name</dt><dd>Summer Camp</dd></div>
+          <div><dt>Child name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Application date</dt><dd>May 4, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Application</dt><dd>Out of date</dd></div>
+          <div><dt>Status</dt><dd>&ndash;</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+  <div class="primary page" id="invoices">
+    <div class="greeting">
+      <h1>Invoices</h1>
+      <p>What you have been charged for your children's programs, and what is still to pay.</p>
+    </div>
+
+    <section class="card recent inv">
+      <div class="card-head">
+        <h2>Your invoices</h2>
+        <div class="filters">
+          <select id="inv-status" name="status" aria-label="Status">
+            <option value="all" selected>All invoices</option>
+            <option value="unpaid">Unpaid</option>
+            <option value="paid">Paid</option>
+          </select>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Invoice ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Program charge</th>
+              <th scope="col" class="amount">Total</th>
+              <th scope="col" class="amount">Balance</th>
+              <th scope="col" class="date">Due date</th>
+              <th scope="col">School year</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="sr">Pay</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-unpaid"><td class="id">48872</td><th scope="row"><button type="button" class="open" popovertarget="i48872" aria-label="Details of invoice 48872">Maryam Elkadri</button></th><td class="charge"><span class="prog">ICCO - Taekwondo</span><span class="kind">Application fee</span></td><td class="amount">$60</td><td class="amount bal">$60</td><td class="date">Jan 1, 2027</td><td class="year">2026-27</td><td class="status"><span class="st owing">Unpaid</span></td><td class="action"><a class="act small main" href="#">Pay</a></td></tr>
+            <tr class="is-unpaid"><td class="id">48871</td><th scope="row"><button type="button" class="open" popovertarget="i48871" aria-label="Details of invoice 48871">Yusuf Elkadri</button></th><td class="charge"><span class="prog">MAC Raheeq Institute - Programs</span><span class="kind">Application fee</span></td><td class="amount">$150</td><td class="amount bal">$75</td><td class="date">Jan 1, 2027</td><td class="year">2026-27</td><td class="status"><span class="st owing">Unpaid</span></td><td class="action"><a class="act small main" href="#">Pay</a></td></tr>
+            <tr class="is-paid"><td class="id">48214</td><th scope="row"><button type="button" class="open" popovertarget="i48214" aria-label="Details of invoice 48214">Maryam Elkadri</button></th><td class="charge"><span class="prog">MAC Raheeq Institute - Programs</span><span class="kind">Application fee</span></td><td class="amount">$150</td><td class="amount bal">$0</td><td class="date">Dec 1, 2026</td><td class="year">2026-27</td><td class="status"><span class="st done">Paid</span></td><td class="action"></td></tr>
+            <tr class="is-paid"><td class="id">48213</td><th scope="row"><button type="button" class="open" popovertarget="i48213" aria-label="Details of invoice 48213">Yusuf Elkadri</button></th><td class="charge"><span class="prog">ICCO - Taekwondo</span><span class="kind">Tuition</span></td><td class="amount">$240</td><td class="amount bal">$0</td><td class="date">Dec 1, 2026</td><td class="year">2026-27</td><td class="status"><span class="st done">Paid</span></td><td class="action"></td></tr>
+            <tr class="is-paid"><td class="id">47590</td><th scope="row"><button type="button" class="open" popovertarget="i47590" aria-label="Details of invoice 47590">Maryam Elkadri</button></th><td class="charge"><span class="prog">MAC Raheeq Institute - Programs</span><span class="kind">Tuition</span></td><td class="amount">$400</td><td class="amount bal">$0</td><td class="date">Nov 1, 2026</td><td class="year">2026-27</td><td class="status"><span class="st done">Paid</span></td><td class="action"></td></tr>
+            <tr class="is-paid"><td class="id">47589</td><th scope="row"><button type="button" class="open" popovertarget="i47589" aria-label="Details of invoice 47589">Yusuf Elkadri</button></th><td class="charge"><span class="prog">ICCO - Taekwondo</span><span class="kind">Application fee</span></td><td class="amount">$60</td><td class="amount bal">$0</td><td class="date">Sep 15, 2026</td><td class="year">2026-27</td><td class="status"><span class="st done">Paid</span></td><td class="action"></td></tr>
+            <tr class="is-paid"><td class="id">46102</td><th scope="row"><button type="button" class="open" popovertarget="i46102" aria-label="Details of invoice 46102">Yusuf Elkadri</button></th><td class="charge"><span class="prog">MAC Raheeq Institute - Programs</span><span class="kind">Tuition</span></td><td class="amount">$400</td><td class="amount bal">$0</td><td class="date">Sep 1, 2026</td><td class="year">2026-27</td><td class="status"><span class="st done">Paid</span></td><td class="action"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div popover id="i48872" class="detail">
+        <div class="detail-head"><h3>Invoice details</h3><button type="button" class="close" popovertarget="i48872" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$60</p>
+        <dl>
+          <div><dt>Invoice ID</dt><dd>48872</dd></div>
+          <div><dt>Name</dt><dd>Maryam Elkadri</dd></div>
+          <div><dt>Program</dt><dd>ICCO - Taekwondo</dd></div>
+          <div><dt>Charge</dt><dd>Application fee</dd></div>
+          <div><dt>Total</dt><dd>$60</dd></div>
+          <div><dt>Balance</dt><dd>$60</dd></div>
+          <div><dt>Due date</dt><dd>Jan 1, 2027</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Unpaid</dd></div>
+        </dl>
+        <a class="go" href="#">Pay $60</a>
+      </div>
+      <div popover id="i48871" class="detail">
+        <div class="detail-head"><h3>Invoice details</h3><button type="button" class="close" popovertarget="i48871" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$150</p>
+        <dl>
+          <div><dt>Invoice ID</dt><dd>48871</dd></div>
+          <div><dt>Name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Program</dt><dd>MAC Raheeq Institute - Programs</dd></div>
+          <div><dt>Charge</dt><dd>Application fee</dd></div>
+          <div><dt>Total</dt><dd>$150</dd></div>
+          <div><dt>Balance</dt><dd>$75</dd></div>
+          <div><dt>Due date</dt><dd>Jan 1, 2027</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Unpaid</dd></div>
+        </dl>
+        <a class="go" href="#">Pay $75</a>
+      </div>
+      <div popover id="i48214" class="detail">
+        <div class="detail-head"><h3>Invoice details</h3><button type="button" class="close" popovertarget="i48214" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$150</p>
+        <dl>
+          <div><dt>Invoice ID</dt><dd>48214</dd></div>
+          <div><dt>Name</dt><dd>Maryam Elkadri</dd></div>
+          <div><dt>Program</dt><dd>MAC Raheeq Institute - Programs</dd></div>
+          <div><dt>Charge</dt><dd>Application fee</dd></div>
+          <div><dt>Total</dt><dd>$150</dd></div>
+          <div><dt>Balance</dt><dd>$0</dd></div>
+          <div><dt>Due date</dt><dd>Dec 1, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Paid</dd></div>
+        </dl>
+      </div>
+      <div popover id="i48213" class="detail">
+        <div class="detail-head"><h3>Invoice details</h3><button type="button" class="close" popovertarget="i48213" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$240</p>
+        <dl>
+          <div><dt>Invoice ID</dt><dd>48213</dd></div>
+          <div><dt>Name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Program</dt><dd>ICCO - Taekwondo</dd></div>
+          <div><dt>Charge</dt><dd>Tuition</dd></div>
+          <div><dt>Total</dt><dd>$240</dd></div>
+          <div><dt>Balance</dt><dd>$0</dd></div>
+          <div><dt>Due date</dt><dd>Dec 1, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Paid</dd></div>
+        </dl>
+      </div>
+      <div popover id="i47590" class="detail">
+        <div class="detail-head"><h3>Invoice details</h3><button type="button" class="close" popovertarget="i47590" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$400</p>
+        <dl>
+          <div><dt>Invoice ID</dt><dd>47590</dd></div>
+          <div><dt>Name</dt><dd>Maryam Elkadri</dd></div>
+          <div><dt>Program</dt><dd>MAC Raheeq Institute - Programs</dd></div>
+          <div><dt>Charge</dt><dd>Tuition</dd></div>
+          <div><dt>Total</dt><dd>$400</dd></div>
+          <div><dt>Balance</dt><dd>$0</dd></div>
+          <div><dt>Due date</dt><dd>Nov 1, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Paid</dd></div>
+        </dl>
+      </div>
+      <div popover id="i47589" class="detail">
+        <div class="detail-head"><h3>Invoice details</h3><button type="button" class="close" popovertarget="i47589" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$60</p>
+        <dl>
+          <div><dt>Invoice ID</dt><dd>47589</dd></div>
+          <div><dt>Name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Program</dt><dd>ICCO - Taekwondo</dd></div>
+          <div><dt>Charge</dt><dd>Application fee</dd></div>
+          <div><dt>Total</dt><dd>$60</dd></div>
+          <div><dt>Balance</dt><dd>$0</dd></div>
+          <div><dt>Due date</dt><dd>Sep 15, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Paid</dd></div>
+        </dl>
+      </div>
+      <div popover id="i46102" class="detail">
+        <div class="detail-head"><h3>Invoice details</h3><button type="button" class="close" popovertarget="i46102" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount">$400</p>
+        <dl>
+          <div><dt>Invoice ID</dt><dd>46102</dd></div>
+          <div><dt>Name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Program</dt><dd>MAC Raheeq Institute - Programs</dd></div>
+          <div><dt>Charge</dt><dd>Tuition</dd></div>
+          <div><dt>Total</dt><dd>$400</dd></div>
+          <div><dt>Balance</dt><dd>$0</dd></div>
+          <div><dt>Due date</dt><dd>Sep 1, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Paid</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+  <div class="primary page" id="requested-documents">
+    <div class="greeting">
+      <h1>Requested documents</h1>
+      <p>Documents a program has asked you for, and the ones you have already sent.</p>
+    </div>
+
+    <section class="card recent docs">
+      <div class="card-head">
+        <h2>Your documents</h2>
+        <div class="filters">
+          <select id="doc-status" name="status" aria-label="Status">
+            <option value="all" selected>All documents</option>
+            <option value="needed">Needed</option>
+            <option value="uploaded">Uploaded</option>
+          </select>
+        </div>
+      </div>
+      <div class="owing-bar">
+        <p><strong>2 documents needed</strong><span>Upload them so the applications can move forward</span></p>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Program name</th>
+              <th scope="col">Child name</th>
+              <th scope="col">Document name</th>
+              <th scope="col">Requested date</th>
+              <th scope="col">School year</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="sr">Upload</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-needed"><td class="prog">MAC Raheeq Institute - Programs</td><td class="child">Maryam Elkadri</td><th scope="row"><button type="button" class="open" popovertarget="f802" aria-label="Details of Immunization record for Maryam Elkadri">Immunization record</button></th><td class="asked">Dec 2, 2026</td><td class="year">2026-27</td><td class="status"><span class="st owing">Needed</span></td><td class="action"><button type="button" class="act small main" popovertarget="f802">Upload</button></td></tr>
+            <tr class="is-needed"><td class="prog">MAC Raheeq Institute - Programs</td><td class="child">Yusuf Elkadri</td><th scope="row"><button type="button" class="open" popovertarget="f801" aria-label="Details of Birth certificate for Yusuf Elkadri">Birth certificate</button></th><td class="asked">Dec 2, 2026</td><td class="year">2026-27</td><td class="status"><span class="st owing">Needed</span></td><td class="action"><button type="button" class="act small main" popovertarget="f801">Upload</button></td></tr>
+            <tr class="is-uploaded"><td class="prog">ICCO - Taekwondo</td><td class="child">Yusuf Elkadri</td><th scope="row"><button type="button" class="open" popovertarget="f777" aria-label="Details of Signed waiver for Yusuf Elkadri">Signed waiver</button></th><td class="asked">Sep 10, 2026</td><td class="year">2026-27</td><td class="status"><span class="st done">Uploaded</span></td><td class="action"></td></tr>
+            <tr class="is-uploaded"><td class="prog">ICCO - Taekwondo</td><td class="child">Maryam Elkadri</td><th scope="row"><button type="button" class="open" popovertarget="f776" aria-label="Details of Signed waiver for Maryam Elkadri">Signed waiver</button></th><td class="asked">Sep 10, 2026</td><td class="year">2026-27</td><td class="status"><span class="st done">Uploaded</span></td><td class="action"></td></tr>
+            <tr class="is-uploaded"><td class="prog">MAC Raheeq Institute - Programs</td><td class="child">Yusuf Elkadri</td><th scope="row"><button type="button" class="open" popovertarget="f640" aria-label="Details of Previous report card for Yusuf Elkadri">Previous report card</button></th><td class="asked">Aug 20, 2026</td><td class="year">2026-27</td><td class="status"><span class="st done">Uploaded</span></td><td class="action"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div popover id="f802" class="detail">
+        <div class="detail-head"><h3>Upload a document</h3><button type="button" class="close" popovertarget="f802" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount" style="font-size: 22px; line-height: 30px;">Immunization record</p>
+        <dl>
+          <div><dt>Program name</dt><dd>MAC Raheeq Institute - Programs</dd></div>
+          <div><dt>Child name</dt><dd>Maryam Elkadri</dd></div>
+          <div><dt>Requested date</dt><dd>Dec 2, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Needed</dd></div>
+        </dl>
+        <label class="pick" for="file802">Choose the file
+          <span class="upload"><input type="file" id="file802" name="file802" accept="image/*,application/pdf"></span>
+          <span class="hint">A photo or a PDF.</span>
+        </label>
+        <a class="go" href="#">Upload document</a>
+      </div>
+      <div popover id="f801" class="detail">
+        <div class="detail-head"><h3>Upload a document</h3><button type="button" class="close" popovertarget="f801" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount" style="font-size: 22px; line-height: 30px;">Birth certificate</p>
+        <dl>
+          <div><dt>Program name</dt><dd>MAC Raheeq Institute - Programs</dd></div>
+          <div><dt>Child name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Requested date</dt><dd>Dec 2, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Needed</dd></div>
+        </dl>
+        <label class="pick" for="file801">Choose the file
+          <span class="upload"><input type="file" id="file801" name="file801" accept="image/*,application/pdf"></span>
+          <span class="hint">A photo or a PDF.</span>
+        </label>
+        <a class="go" href="#">Upload document</a>
+      </div>
+      <div popover id="f777" class="detail">
+        <div class="detail-head"><h3>Document details</h3><button type="button" class="close" popovertarget="f777" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount" style="font-size: 22px; line-height: 30px;">Signed waiver</p>
+        <dl>
+          <div><dt>Program name</dt><dd>ICCO - Taekwondo</dd></div>
+          <div><dt>Child name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Requested date</dt><dd>Sep 10, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Uploaded Sep 12, 2026</dd></div>
+        </dl>
+      </div>
+      <div popover id="f776" class="detail">
+        <div class="detail-head"><h3>Document details</h3><button type="button" class="close" popovertarget="f776" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount" style="font-size: 22px; line-height: 30px;">Signed waiver</p>
+        <dl>
+          <div><dt>Program name</dt><dd>ICCO - Taekwondo</dd></div>
+          <div><dt>Child name</dt><dd>Maryam Elkadri</dd></div>
+          <div><dt>Requested date</dt><dd>Sep 10, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Uploaded Sep 12, 2026</dd></div>
+        </dl>
+      </div>
+      <div popover id="f640" class="detail">
+        <div class="detail-head"><h3>Document details</h3><button type="button" class="close" popovertarget="f640" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="detail-amount" style="font-size: 22px; line-height: 30px;">Previous report card</p>
+        <dl>
+          <div><dt>Program name</dt><dd>MAC Raheeq Institute - Programs</dd></div>
+          <div><dt>Child name</dt><dd>Yusuf Elkadri</dd></div>
+          <div><dt>Requested date</dt><dd>Aug 20, 2026</dd></div>
+          <div><dt>School year</dt><dd>2026-27</dd></div>
+          <div><dt>Status</dt><dd>Uploaded Aug 22, 2026</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+  <div class="primary page" id="direct-withdrawal">
+    <div class="greeting">
+      <h1>Direct withdrawal</h1>
+      <p>Pay your school fees automatically from your bank account when they are due.</p>
+    </div>
+
+    <section class="card dw">
+      <div class="card-head">
+        <h2>Set up automatic payments</h2>
+      </div>
+      <form action="#" method="post" enctype="multipart/form-data">
+        <p class="where">You can find all three numbers along the bottom of a cheque, or on a direct deposit form from your bank.</p>
+        <div class="fields">
+          <div class="field">
+            <label for="dw-bank">Bank or credit union</label>
+            <select id="dw-bank" name="institution" required>
+              <option value="" selected disabled>Select your bank</option>
+              <option value="001">Bank of Montreal (BMO) (001)</option>
+              <option value="002">Scotiabank (002)</option>
+              <option value="003">Royal Bank of Canada (RBC) (003)</option>
+              <option value="004">TD Canada Trust (004)</option>
+              <option value="006">National Bank of Canada (006)</option>
+              <option value="010">CIBC (010)</option>
+              <option value="219">ATB Financial (219)</option>
+              <option value="614">Tangerine (614)</option>
+              <option value="815">Desjardins (815)</option>
+              <option value="other">Another bank or credit union</option>
+            </select>
+            <span class="hint">This sets the 3-digit institution number for you.</span>
+          </div>
+          <div class="field">
+            <label for="dw-transit">Branch transit number</label>
+            <input type="text" id="dw-transit" name="transit" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="5 digits" required>
+            <span class="hint">The 5 digits that identify your branch.</span>
+          </div>
+          <div class="field">
+            <label for="dw-account">Account number</label>
+            <input type="text" id="dw-account" name="account" inputmode="numeric" pattern="[0-9]{5,12}" maxlength="12" placeholder="5 to 12 digits" required>
+            <span class="hint">Numbers only, without spaces or dashes.</span>
+          </div>
+          <div class="field">
+            <label for="dw-cheque">Void cheque</label>
+            <div class="upload"><input type="file" id="dw-cheque" name="cheque" accept="image/*,application/pdf" required></div>
+            <span class="hint">A photo or PDF of a void cheque or direct deposit form.</span>
+          </div>
+        </div>
+        <label class="agree" for="dw-agree"><input type="checkbox" id="dw-agree" name="agree" required><span>Automatically debit my bank account when payments are due, according to the <a href="#">terms and conditions</a>, until I cancel this authorization.</span></label>
+        <button type="submit" class="authorize"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Authorize</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>
