@@ -1,5 +1,6 @@
-# Only the two finished designs are tracked
+# Only the finished designs and the start page are tracked
 /*
 !/.gitignore
+!/index.html
 !/design-1.html
 !/design-2.html
