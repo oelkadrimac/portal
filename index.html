@@ -6,9 +6,10 @@
 <title>MAC Portal designs</title>
 <!--
   Start page: pick a user story.
-  Each square is a live, shrunken preview of that design (design-1.html and
-  design-2.html, which must sit beside this file). Clicking a square opens the
-  design. Plain HTML and CSS, no script.
+  Each square is a live, shrunken preview of that design. The four files it
+  shows must sit beside this file: design-1.html, design-2.html,
+  email-donation.html and email-donation-account.html. Clicking a square opens
+  the design. Plain HTML and CSS, no script.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,9 @@
   .logo { display: block; width: 220px; height: auto; margin-bottom: 28px; }
   h1 { margin: 0 0 8px; font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -0.01em; text-align: center; }
   .lead { margin: 0 0 36px; font-size: 16px; line-height: 24px; color: #56635B; text-align: center; }
+  .group { margin: 0 0 16px; font-size: 15px; line-height: 22px; font-weight: 700; color: #56635B; text-align: center; }
   .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+  .choices + .group { margin-top: 44px; }
   .choice { --size: 360px; --scale: 0.28125; width: var(--size); color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 14px; }
   /* The square snippet: the real page drawn at 1280px and shrunk to fit */
   .snip { position: relative; width: var(--size); height: var(--size); border: 1px solid #E2E6E1; border-radius: 20px; background: #FFFFFF; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
@@ -31,11 +34,16 @@
   .label strong { font-size: 18px; line-height: 24px; font-weight: 800; }
   .label span { font-size: 15px; line-height: 22px; color: #56635B; }
   .choice:hover .label strong { color: #0A5530; }
+  /* Emails are narrower pages, so they are drawn at 720px and shrunk less */
+  .mail { --scale: 0.5; }
+  .mail .snip iframe { width: 720px; height: 720px; }
   @media (max-width: 820px) {
     body { justify-content: flex-start; padding: 28px 16px 40px; }
     h1 { font-size: 26px; line-height: 32px; }
     .lead { margin-bottom: 24px; }
     .choice { --size: 300px; --scale: 0.234375; }
+    .mail { --scale: 0.416667; }
+    .choices + .group { margin-top: 36px; }
   }
   @media (prefers-reduced-motion: reduce) { .snip { transition: none; } .choice:hover .snip { transform: none; } }
 </style>
@@ -44,8 +52,9 @@
 
 <img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
 <h1>Which user story do you want to see?</h1>
-<p class="lead">Pick one to open the portal design for that person.</p>
+<p class="lead">Pick one to open the design for that person.</p>
 
+<p class="group">Portal</p>
 <div class="choices">
   <a class="choice" href="design-1.html">
     <span class="snip"><iframe src="design-1.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
@@ -54,6 +63,18 @@
   <a class="choice" href="design-2.html">
     <span class="snip"><iframe src="design-2.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
     <span class="label"><strong>User story 2</strong><span>A parent who is also a donor</span></span>
+  </a>
+</div>
+
+<p class="group">Donation emails</p>
+<div class="choices">
+  <a class="choice mail" href="email-donation-account.html">
+    <span class="snip"><iframe src="email-donation-account.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
+    <span class="label"><strong>User story 3</strong><span>A donor with a profile makes a donation</span></span>
+  </a>
+  <a class="choice mail" href="email-donation.html">
+    <span class="snip"><iframe src="email-donation.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
+    <span class="label"><strong>User story 4</strong><span>A donor with no profile makes a donation</span></span>
   </a>
 </div>
 

@@ -1,6 +1,8 @@
-# Only the finished designs and the start page are tracked
+# Only the finished designs, the emails and the start page are tracked
 /*
 !/.gitignore
 !/index.html
 !/design-1.html
 !/design-2.html
+!/email-donation.html
+!/email-donation-account.html

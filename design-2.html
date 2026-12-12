@@ -199,6 +199,8 @@
   .missing-row p { font-size: 15px; line-height: 20px; color: var(--muted); }
   .report { height: 40px; padding: 0 16px; border: 1px solid var(--green); border-radius: 10px; background: var(--white); color: var(--green); font-size: 14px; font-weight: 800; display: flex; align-items: center; white-space: nowrap; }
   .report:hover { background: var(--green); color: var(--white); }
+  button.report { box-sizing: border-box; font-family: inherit; cursor: pointer; }
+  button.report:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
   .count { display: none; color: var(--muted); font-weight: 600; }
   .recent:has(option[value="m1"]:checked):has(option[value="all"]:checked) .c-m1-all,
   .recent:has(option[value="m1"]:checked):has(option[value="kiosk"]:checked) .c-m1-kiosk,
@@ -785,6 +787,13 @@
   .dw .buttons .authorize { align-self: auto; }
   .dw .plain { all: unset; box-sizing: border-box; height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; }
   .dw .plain:hover { background: var(--head); }
+  .report-form .lead { margin-top: 8px; font-size: 15px; line-height: 22px; color: var(--muted); }
+  .report-form .full { grid-column: 1 / -1; }
+  .report-form .group { padding-top: 20px; border-top: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 12px; }
+  .report-form .group-title { font-size: 15px; line-height: 22px; font-weight: 800; }
+  .dw textarea { box-sizing: border-box; width: 100%; min-height: 88px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); font: inherit; font-size: 15px; line-height: 22px; resize: vertical; }
+  .dw textarea:hover { border-color: #C9CFC8; }
+  .dw textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
   @media (max-width: 640px) {
     .kidsp .scroll { overflow: visible; }
     .kidsp table, .kidsp tbody { display: block; }
@@ -1309,7 +1318,30 @@
       </div>
       <div class="missing-row">
         <p>Can't find a donation in this list?</p>
-        <a class="report" href="#">Report missing donation</a>
+        <button type="button" class="report" popovertarget="missing">Report a missing donation</button>
+      </div>
+      <div popover id="missing" class="detail wide dw report-form">
+        <div class="detail-head"><h3>Report a missing donation</h3><button type="button" class="close" popovertarget="missing" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+        <p class="lead">Tell us what you remember about the donation. Our team will look for it and add it to your account once it is found.</p>
+        <form action="#" method="post">
+          <div class="fields">
+            <div class="field full"><label for="ms-program">Program</label><select id="ms-program" name="program" required><option selected disabled>Select the program you gave to</option><option>MAC National</option><option>MAC Islamic Centre Edmonton</option><option>MAC Rahma Mosque</option><option>Zakat House of Canada</option></select></div>
+            <div class="field"><label for="ms-date">Donation date</label><input type="text" id="ms-date" name="date" placeholder="YYYY-MM-DD" required></div>
+            <div class="field"><label for="ms-amount">Donation amount</label><input type="text" id="ms-amount" name="amount" inputmode="decimal" placeholder="$0.00" required></div>
+            <div class="field"><label for="ms-method">How you paid</label><select id="ms-method" name="method" required><option selected disabled>Select</option><option>Credit or debit card</option><option>Apple Pay</option><option>Google Pay</option><option>Samsung Pay</option><option>Interac e-Transfer</option><option>Cheque</option><option>Other</option></select></div>
+            <div class="field"><label for="ms-ref">Payment reference <span class="hint">(optional)</span></label><input type="text" id="ms-ref" name="reference"><span class="hint">Last 4 digits of the card, or the e-Transfer or cheque number</span></div>
+            <div class="field full"><label for="ms-file">Receipt or proof of payment <span class="hint">(optional)</span></label><span class="upload"><input type="file" id="ms-file" name="proof" accept=".jpg,.jpeg,.png,.pdf" multiple></span><span class="hint">A donation receipt, payment confirmation, bank statement or cheque image. JPG, PNG or PDF, up to 5 MB each</span></div>
+          </div>
+          <div class="group">
+            <p class="group-title">Was it made under a different name or email?</p>
+            <div class="fields">
+              <div class="field"><label for="ms-name">Name used <span class="hint">(optional)</span></label><input type="text" id="ms-name" name="donor-name"></div>
+              <div class="field"><label for="ms-email">Email used <span class="hint">(optional)</span></label><input type="text" id="ms-email" name="donor-email" inputmode="email"></div>
+            </div>
+          </div>
+          <div class="field"><label for="ms-notes">Anything else that helps us find it <span class="hint">(optional)</span></label><textarea id="ms-notes" name="notes" rows="3"></textarea></div>
+          <div class="buttons"><button type="submit" class="authorize">Send report</button><button type="button" class="plain" popovertarget="missing" popovertargetaction="hide">Cancel</button></div>
+        </form>
       </div>
     </section>
   </div>

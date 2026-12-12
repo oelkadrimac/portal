@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Thank you for your donation of $1</title>
+<!--
+  Donation thank-you email (sent to a donor who has no profile yet).
+  Built the way email needs it: tables for layout, styles written on each tag,
+  Arial as the font (mail apps do not load web fonts), and no script.
+  The link marked href="#" is a placeholder for the real Register link.
+-->
+<style>
+  /* Only for mail apps that read a style block; the layout works without it */
+  @media (max-width: 620px) {
+    .pad { padding-left: 24px !important; padding-right: 24px !important; }
+    .headline { font-size: 34px !important; line-height: 40px !important; }
+    .sub { font-size: 18px !important; line-height: 26px !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#E2E6E1;">
+
+<!-- Short line shown beside the subject in the inbox -->
+<div style="display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#E2E6E1;">Your $1 donation to MAC Islamic Centre Edmonton was received. Create an account to get your tax receipt.</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E2E6E1;">
+  <tr>
+    <td align="center">
+
+      <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:640px;">
+
+        <!-- Logo bar -->
+        <tr>
+          <td class="pad" align="center" style="background-color:#FFFFFF; padding:22px 40px;">
+            <img src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" width="250" alt="Muslim Association of Canada" style="display:block; width:250px; height:auto; border:0; margin:0 auto;">
+          </td>
+        </tr>
+
+        <!-- Headline, one sentence, button -->
+        <tr>
+          <td class="pad" style="background-color:#E7F2EB; padding:40px 40px 36px; font-family:Arial, Helvetica, sans-serif; color:#16211B;">
+            <h1 class="headline" style="margin:0 0 12px; font-size:42px; line-height:48px; font-weight:bold; color:#16211B;">Thank you for your donation</h1>
+            <p class="sub" style="margin:0 0 26px; font-size:20px; line-height:28px; color:#16211B;">We have received your donation of $1. Create an account and fill in your profile to get your tax receipt.</p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#0E6B3A" style="background-color:#0E6B3A; border-radius:10px;">
+                  <a href="#" style="display:inline-block; padding:15px 26px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:20px; font-weight:bold; color:#FFFFFF; text-decoration:none;">Create your account &rarr;</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Donation details -->
+        <tr>
+          <td class="pad" style="background-color:#F8F9F7; padding:32px 40px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="padding:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:18px; line-height:26px; color:#16211B;"><strong>Donation amount</strong><br>$1</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:18px; line-height:26px; color:#16211B;"><strong>Institution</strong><br>MAC Islamic Centre Edmonton</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:18px; line-height:26px; color:#16211B;"><strong>Campaign</strong><br>Masjid Renovations Ceiling Tiles</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:18px; line-height:26px; color:#16211B;"><strong>Frequency</strong><br>One time</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:0 0 0px; font-family:Arial, Helvetica, sans-serif; font-size:18px; line-height:26px; color:#16211B;"><strong>Date</strong><br>December 10, 2026</td>
+                    </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Sign-off -->
+        <tr>
+          <td class="pad" style="background-color:#FFFFFF; padding:28px 40px; font-family:Arial, Helvetica, sans-serif; color:#16211B;">
+            <p style="margin:0; font-size:16px; line-height:24px;">Jazakallah Khairun,<br><strong>Muslim Association of Canada</strong></p>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td class="pad" align="center" style="background-color:#0A5530; padding:20px 40px; text-align:center; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#FFFFFF;">
+            2380 Speakman Drive, Mississauga, ON&nbsp;L5K&nbsp;1B4,&nbsp;Canada<br>
+            Muslim Association of Canada - Registered&nbsp;Charity&nbsp;#&nbsp;88049&nbsp;5163&nbsp;RR0001
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
