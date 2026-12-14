@@ -6,9 +6,10 @@
 <title>MAC Portal designs</title>
 <!--
   Start page: pick a user story.
-  Each square is a live, shrunken preview of that design. The five files it
+  Each square is a live, shrunken preview of that design. The nine files it
   shows must sit beside this file: design-1.html, design-2.html,
-  email-donation.html, email-donation-account.html and email-reminder.html. Clicking a square opens
+  email-donation.html, email-donation-account.html, email-reminder.html,
+  email-verification.html, sign-up.html, sign-up-not-found.html and email-profile-update.html. Clicking a square opens
   the design. Plain HTML and CSS, no script.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +22,7 @@
   h1 { margin: 0 0 8px; font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -0.01em; text-align: center; }
   .lead { margin: 0 0 36px; font-size: 16px; line-height: 24px; color: #56635B; text-align: center; }
   .group { margin: 0 0 16px; font-size: 15px; line-height: 22px; font-weight: 700; color: #56635B; text-align: center; }
-  .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+  .choices { max-width: 760px; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
   .choices + .group { margin-top: 44px; }
   .choice { --size: 360px; --scale: 0.28125; width: var(--size); color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 14px; }
   /* The square snippet: the real page drawn at 1280px and shrunk to fit */
@@ -79,6 +80,26 @@
   <a class="choice mail" href="email-reminder.html">
     <span class="snip"><iframe src="email-reminder.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
     <span class="label"><strong>User story 5</strong><span>A donor with no profile gets a monthly reminder</span></span>
+  </a>
+  <a class="choice mail" href="email-verification.html">
+    <span class="snip"><iframe src="email-verification.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
+    <span class="label"><strong>User story 6</strong><span>A kiosk donor is reminded to verify donations</span></span>
+  </a>
+  <a class="choice mail" href="email-profile-update.html">
+    <span class="snip"><iframe src="email-profile-update.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
+    <span class="label"><strong>User story 9</strong><span>A donor is told their profile was updated</span></span>
+  </a>
+</div>
+
+<p class="group">Creating an account</p>
+<div class="choices">
+  <a class="choice" href="sign-up.html">
+    <span class="snip"><iframe src="sign-up.html#donations" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
+    <span class="label"><strong>User story 7</strong><span>A new donor whose email is in our system</span></span>
+  </a>
+  <a class="choice" href="sign-up-not-found.html">
+    <span class="snip"><iframe src="sign-up-not-found.html#none" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
+    <span class="label"><strong>User story 8</strong><span>A new donor whose email is not in our system</span></span>
   </a>
 </div>
 

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | MAC Portal</title>
+<!--
+  Sign-in screen for the MAC portal.
+
+  The real sign-in is hosted by Microsoft (Azure AD B2C). On that page we can
+  only change two things: the BACKGROUND and the LOGO. Everything inside the
+  white box (headings, fields, links, the blue button, the Microsoft and Google
+  buttons) is Microsoft's and is copied here as it is today, so this file shows
+  what the page will look like with the two changes.
+
+  1. BACKGROUND  -> the "body" rule below (solid MAC green, no stretched logo)
+  2. LOGO        -> the <img class="logo"> (the crisp logo from macnet.ca)
+
+  This is a mockup: the fields have no names and nothing is sent anywhere.
+  "Sign in" simply opens the design.
+-->
+<style>
+  * { box-sizing: border-box; }
+  html { height: 100%; }
+
+  /* 1. BACKGROUND: the dark green of the MAC logo and the portal buttons */
+  body {
+    margin: 0; min-height: 100%;
+    background: #0A5530;
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px 16px;
+    font-family: "Segoe UI", "Segoe UI Web", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1B1B1B;
+  }
+
+  /* Microsoft's box, as it is today */
+  .box { width: 100%; max-width: 470px; background: #FFFFFF; border: 0; border-radius: 4px; padding: 44px 44px 40px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22); }
+
+  /* 2. LOGO */
+  .logo { display: block; width: 320px; max-width: 100%; height: auto; margin: 0 auto 28px; }
+
+  h2 { margin: 0 0 14px; font-size: 20px; line-height: 26px; font-weight: 600; }
+  .field { display: block; width: 100%; height: 50px; margin: 0 0 12px; padding: 0 20px; border: 1px solid #1B1B1B; border-radius: 4px; background: #FFFFFF; font: inherit; font-size: 14px; color: #1B1B1B; }
+  .field::placeholder { color: #5E5E5E; opacity: 1; }
+  .field:focus-visible, .social:focus-visible, .signin:focus-visible, a:focus-visible { outline: 2px solid #2872DD; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 4px 0 26px; font-size: 14px; line-height: 20px; }
+  .keep { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
+  .keep input { width: 14px; height: 14px; margin: 0; }
+  a { color: #2872DD; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .signin { display: block; width: 240px; max-width: 100%; height: 40px; border: 0; border-radius: 4px; background: #2872DD; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 6px 18px rgba(40, 114, 221, 0.18); }
+  .signin:hover { background: #1F5FC0; }
+  .signup { margin: 8px 0 0; font-size: 14px; line-height: 20px; }
+  .signup a { margin-left: 12px; }
+  .social-title { margin-top: 62px; }
+  .social { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 45px; margin: 0 0 10px; border: 1px solid #1B1B1B; border-radius: 4px; background: #FFFFFF; font: inherit; font-size: 16px; color: #1B1B1B; cursor: pointer; }
+  .social:hover { background: #F6F6F6; }
+  .social svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); }
+  .social:last-child { margin-bottom: 0; }
+
+  @media (max-width: 520px) {
+    body { align-items: flex-start; padding: 16px; }
+    .box { padding: 28px 20px 24px; }
+    .logo { width: 260px; margin-bottom: 22px; }
+    .signin { width: 100%; height: 44px; }
+    .social-title { margin-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<main class="box">
+  <img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
+
+  <form action="design-2.html" method="get" autocomplete="off">
+    <h2>Sign in with your email address</h2>
+    <input class="field" type="email" placeholder="Email Address" aria-label="Email Address">
+    <input class="field" type="password" placeholder="Password" aria-label="Password">
+    <div class="row">
+      <a href="#">Forgot your password?</a>
+      <label class="keep"><input type="checkbox"> Keep me signed in</label>
+    </div>
+    <button class="signin" type="submit">Sign in</button>
+    <p class="signup">Don't have an account?<a href="sign-up.html">Sign up now</a></p>
+  </form>
+
+  <h2 class="social-title">Sign in with your social account</h2>
+  <button class="social" type="button">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="0" y="0" width="14" height="14" fill="#F25022"/><rect x="16" y="0" width="14" height="14" fill="#7FBA00"/><rect x="0" y="16" width="14" height="14" fill="#00A4EF"/><rect x="16" y="16" width="14" height="14" fill="#FFB900"/></svg>
+    Microsoft
+  </button>
+  <button class="social" type="button">
+    <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-.580 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.480-1.450-.760-2.990-.760-4.590s.270-3.140.760-4.590l-7.980-6.190C.920 16.460 0 20.120 0 24c0 3.880.920 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>
+    Google
+  </button>
+</main>
+
+</body>
+</html>

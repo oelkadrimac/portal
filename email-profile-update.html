@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Your MAC Portal profile was updated</title>
+<!--
+  "Profile updated" email (sent when the details on a MAC Portal profile change).
+  Replaces the old "Profile Update" email with the purple footer.
+  Built the way email needs it: tables for layout, styles written on each tag,
+  Arial as the font (mail apps do not load web fonts), and no script.
+  The link marked href="#" is a placeholder for the real sign-in link.
+  The name, date and time are filled in by the system.
+-->
+<style>
+  /* Only for mail apps that read a style block; the layout works without it */
+  @media (max-width: 620px) {
+    .pad { padding-left: 24px !important; padding-right: 24px !important; }
+    .headline { font-size: 30px !important; line-height: 36px !important; }
+    .sub { font-size: 18px !important; line-height: 26px !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#E2E6E1;">
+
+<!-- Short line shown beside the subject in the inbox -->
+<div style="display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#E2E6E1;">Your profile details were changed on December 13, 2026. If this was you, there is nothing to do.</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E2E6E1;">
+  <tr>
+    <td align="center">
+
+      <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:640px;">
+
+        <!-- Logo bar -->
+        <tr>
+          <td class="pad" align="center" style="background-color:#F8F9F7; padding:22px 40px;">
+            <img src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" width="250" alt="Muslim Association of Canada" style="display:block; width:250px; height:auto; border:0; margin:0 auto;">
+          </td>
+        </tr>
+
+        <!-- Headline, what happened, button -->
+        <tr>
+          <td class="pad" style="background-color:#E7F2EB; padding:40px 40px 36px; font-family:Arial, Helvetica, sans-serif; color:#16211B;">
+            <p style="margin:0 0 10px; font-size:16px; line-height:24px; color:#16211B;">Assalamu alaikum, Othman</p>
+            <h1 class="headline" style="margin:0 0 12px; font-size:36px; line-height:42px; font-weight:bold; color:#16211B;">Your profile was updated</h1>
+            <p class="sub" style="margin:0 0 26px; font-size:20px; line-height:28px; color:#16211B;">The details on your MAC Portal profile were changed on December 13, 2026 at 10:19 AM. If this was you, there is nothing more to do.</p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#0E6B3A" style="background-color:#0E6B3A; border-radius:10px;">
+                  <a href="#" style="display:inline-block; padding:15px 26px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:20px; font-weight:bold; color:#FFFFFF; text-decoration:none;">Review my profile &rarr;</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- If it was not them -->
+        <tr>
+          <td class="pad" style="background-color:#F8F9F7; padding:32px 40px 24px; font-family:Arial, Helvetica, sans-serif; color:#16211B;">
+            <p style="margin:0 0 6px; font-size:18px; line-height:26px;"><strong>Did not make this change?</strong></p>
+            <p style="margin:0; font-size:16px; line-height:24px;">Let us know and we will help you secure your account. Email <a href="mailto:mac@macnet.ca" style="color:#0E6B3A; font-weight:bold;">mac@macnet.ca</a> or call <a href="tel:+19058222626" style="color:#0E6B3A; font-weight:bold; white-space:nowrap;">+1 (905) 822-2626</a>.</p>
+          </td>
+        </tr>
+
+        <!-- Sign-off -->
+        <tr>
+          <td class="pad" style="background-color:#F8F9F7; padding:0 40px 32px; font-family:Arial, Helvetica, sans-serif; color:#16211B;">
+            <p style="margin:0; font-size:16px; line-height:24px;">Jazakallah Khairun,<br><strong>Muslim Association of Canada</strong></p>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td class="pad" align="center" style="background-color:#0A5530; padding:20px 40px; text-align:center; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#FFFFFF;">
+            2380 Speakman Drive, Mississauga, ON&nbsp;L5K&nbsp;1B4,&nbsp;Canada<br>
+            Muslim Association of Canada - Registered&nbsp;Charity&nbsp;#&nbsp;88049&nbsp;5163&nbsp;RR0001
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

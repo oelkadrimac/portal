@@ -1,4 +1,4 @@
-# Only the finished designs, the emails and the start page are tracked
+# Only the finished designs, the emails, the sign-in and sign-up pages and the start page are tracked
 /*
 !/.gitignore
 !/index.html
@@ -7,3 +7,8 @@
 !/email-donation.html
 !/email-donation-account.html
 !/email-reminder.html
+!/email-verification.html
+!/email-profile-update.html
+!/sign-in.html
+!/sign-up.html
+!/sign-up-not-found.html

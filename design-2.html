@@ -178,7 +178,7 @@
   .pend:has(input[id^="y"]:checked) .ok { display: inline-flex; }
   .pend:has(input[id^="n"]:checked) .rejected { display: inline-flex; }
   body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .confirm-box { animation: fold 0.45s ease 1.4s forwards; }
-  /* A donation answered "Not mine" is removed completely */
+  /* A donation the donor does not recognize is removed completely */
   @keyframes gone { to { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; margin-bottom: -8px; } }
   .pend:has(input[id^="n"]:checked) { max-height: 120px; overflow: hidden; animation: gone 0.4s ease 1.2s forwards; }
   body:has(#n369562:checked) #d369562,
@@ -732,6 +732,10 @@
   .vcard td.answer input { position: absolute; opacity: 0; pointer-events: none; }
   .vcard .ask { display: inline-flex; }
   .vcard .ask label { height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; }
+  .vcard .ask { align-items: center; gap: 14px; }
+  .vcard .ask .no { order: -1; height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .vcard .ask .no:hover { background: none; color: var(--ink); }
+  .vcard .rejected { color: var(--muted); }
   .vcard td.answer:has(input:checked) .ask { display: none; }
   .vcard td.answer:has(input[id^="y"]:checked) .ok, .vcard td.answer:has(input[id^="n"]:checked) .rejected { display: inline-flex; animation: settle 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .vcard td.answer input:focus-visible ~ .ask { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
@@ -906,7 +910,6 @@
       <ul>
         <li><a href="#donations"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Donations</a></li>
         <li><a href="#subscriptions"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Subscriptions</a></li>
-        <li><a href="#"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Pledges</a></li>
         <li><a href="#tax-receipts"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2v20l2.5-1.5L10 22l2-1.5 2 1.5 2.500-1.500L19 22V2l-2.500 1.500L14 2l-2 1.500L10 2 7.500 3.500Z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h3"/></svg>Tax receipts</a></li>
         <li><a href="#verification"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.500 7.500-7.660 8.950a1 1 0 0 1-.670-.010C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.240-2.720a1.170 1.170 0 0 1 1.520 0C14.510 3.810 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Verification</a></li>
       </ul>
@@ -1509,7 +1512,7 @@
       <div class="card-head">
         <h2>Waiting for your answer</h2>
       </div>
-      <p class="why">When someone donates at a kiosk, the donation is matched to an account by the email typed on the screen. A typing mistake can send it to the wrong person, so the first time a card is used we check with you before adding the donation to your record and your tax receipt.</p>
+      <p class="why">When someone donates at a kiosk, the donation is matched to an account by the email typed on the screen. A typing mistake can send it to the wrong person, so the first time a card is used we check with you before adding the donation to your record and your tax receipt. You have not been charged for anything listed here. If you don't recognize a donation, someone most likely typed an email close to yours, and we will simply take it off your account.</p>
       <div class="scroll">
         <table>
           <thead>
@@ -1523,8 +1526,8 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="id">369562</td><th scope="row">MAC Rahma Mosque</th><td class="src">Kiosk</td><td class="amount">$75</td><td class="date">Nov 7, 2026</td><td class="answer"><input type="radio" name="v369562" id="y369562"><input type="radio" name="v369562" id="n369562"><div class="ask"><label class="yes" for="y369562">Yes, it's mine</label><label class="no" for="n369562">Not mine</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">Removed from your account</span></td></tr>
-            <tr><td class="id">361735</td><th scope="row">MAC National</th><td class="src">Kiosk</td><td class="amount">$60</td><td class="date">Sep 12, 2026</td><td class="answer"><input type="radio" name="v361735" id="y361735"><input type="radio" name="v361735" id="n361735"><div class="ask"><label class="yes" for="y361735">Yes, it's mine</label><label class="no" for="n361735">Not mine</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">Removed from your account</span></td></tr>
+            <tr><td class="id">369562</td><th scope="row">MAC Rahma Mosque</th><td class="src">Kiosk</td><td class="amount">$75</td><td class="date">Nov 7, 2026</td><td class="answer"><input type="radio" name="v369562" id="y369562"><input type="radio" name="v369562" id="n369562"><div class="ask"><label class="yes" for="y369562">Yes, it's mine</label><label class="no" for="n369562">I don't recognize this</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">No problem, it's off your account</span></td></tr>
+            <tr><td class="id">361735</td><th scope="row">MAC National</th><td class="src">Kiosk</td><td class="amount">$60</td><td class="date">Sep 12, 2026</td><td class="answer"><input type="radio" name="v361735" id="y361735"><input type="radio" name="v361735" id="n361735"><div class="ask"><label class="yes" for="y361735">Yes, it's mine</label><label class="no" for="n361735">I don't recognize this</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">No problem, it's off your account</span></td></tr>
           </tbody>
         </table>
       </div>
