@@ -508,13 +508,15 @@
     .receipts .scroll { overflow: visible; }
     .receipts table, .receipts tbody { display: block; min-width: 0; }
     .receipts thead { display: none; }
-    .receipts tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); }
+    .receipts tbody tr { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 6px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); }
     .receipts tbody tr:last-child { border-bottom: 0; }
     .receipts tbody td { display: block; padding: 0 !important; border: 0; text-align: left; }
-    .receipts tbody td.title { grid-area: 1 / 1; font-size: 16px; line-height: 22px; font-weight: 600; }
-    .receipts tbody td.num { grid-area: 2 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
-    .receipts tbody td.type { grid-area: 3 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
-    .receipts tbody td.action { grid-area: 1 / 2 / 4 / 3; align-self: center; }
+    .receipts tbody td.title { grid-area: 1 / 1 / 2 / 3; font-size: 16px; line-height: 22px; font-weight: 600; }
+    .receipts tbody td.num { grid-area: 2 / 1 / 3 / 3; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .receipts tbody td.year { grid-area: 3 / 1; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .receipts tbody td.type::before { content: "·"; margin-right: 6px; }
+    .receipts tbody td.type { grid-area: 3 / 2; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .receipts tbody td.action { grid-area: 1 / 3 / 4 / 4; align-self: center; }
     .download { align-self: stretch; justify-content: center; }
   }
 
@@ -1449,16 +1451,17 @@
         <table>
           <thead>
             <tr>
-              <th scope="col" style="width: 24%">Receipt number</th>
-              <th scope="col" style="width: 34%">Receipt title</th>
+              <th scope="col" style="width: 12%">Year</th>
+              <th scope="col" style="width: 22%">Receipt number</th>
+              <th scope="col" style="width: 28%">Receipt title</th>
               <th scope="col" style="width: 22%">Receipt type</th>
               <th scope="col" class="amount" style="width: 20%">Receipt</th>
             </tr>
           </thead>
           <tbody>
-            <tr data-year="2025"><td class="num">TR-000175447</td><td class="title">Donation tax receipt</td><td class="type">Donation</td><td class="action"><a class="get" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download PDF</a></td></tr>
-            <tr data-year="2024"><td class="num">TR-000131209</td><td class="title">Donation tax receipt</td><td class="type">Donation</td><td class="action"><a class="get" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download PDF</a></td></tr>
-            <tr data-year="2023"><td class="num">TR-000098814</td><td class="title">Donation tax receipt</td><td class="type">Donation</td><td class="action"><a class="get" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download PDF</a></td></tr>
+            <tr data-year="2025"><td class="year">2025</td><td class="num">TR-000175447</td><td class="title">Donation tax receipt</td><td class="type">Donation</td><td class="action"><a class="get" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download PDF</a></td></tr>
+            <tr data-year="2024"><td class="year">2024</td><td class="num">TR-000131209</td><td class="title">Donation tax receipt</td><td class="type">Donation</td><td class="action"><a class="get" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download PDF</a></td></tr>
+            <tr data-year="2023"><td class="year">2023</td><td class="num">TR-000098814</td><td class="title">Donation tax receipt</td><td class="type">Donation</td><td class="action"><a class="get" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>Download PDF</a></td></tr>
           </tbody>
         </table>
       </div>
