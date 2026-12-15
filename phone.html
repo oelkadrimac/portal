@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phone view | MAC Portal designs</title>
 <!--
-  The designs at phone size (390px wide), for user stories 1, 2 and 4.
-  Each phone holds the real page (design-1.html, design-2.html, sign-in.html),
+  The designs at phone size (390px wide), one per user story.
+  Each phone holds the real page (design-1.html, design-2.html, the
+  email-*.html files, sign-in.html),
   so it can be scrolled and clicked. Link to one with phone.html#user-1,
-  #user-2 or #user-4. Plain HTML and CSS, no script.
+  #user-2, #user-3 or #user-4. Plain HTML and CSS, no script.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +22,10 @@
   .bar a:hover { color: #16211B; }
   .bar a:focus-visible { outline: 2px solid #0E6B3A; outline-offset: 2px; }
   .bar .back { color: #0A5530; }
+  /* Story 3 has five emails: a second row picks which one is on the phone */
+  .emails { display: none; min-height: 48px; overflow-x: auto; }
+  .emails a { padding: 13px 0 12px; }
+  body:has(.email:target) .emails { display: flex; }
   .stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 20px; }
   /* One phone shows at a time; story 1 when none is named in the address */
   .phone { display: none; height: 100%; max-height: 844px; width: 414px; max-width: 100%; padding: 12px; border-radius: 48px; background: #16211B; box-shadow: 0 24px 60px rgba(22, 33, 27, 0.18); }
@@ -29,6 +34,12 @@
   body:not(:has(.phone:target)) .bar a[href="#user-1"],
   body:has(#user-1:target) .bar a[href="#user-1"],
   body:has(#user-2:target) .bar a[href="#user-2"],
+  body:has(.email:target) .bar:not(.emails) a[href="#user-3"],
+  body:has(#user-3:target) .emails a[href="#user-3"],
+  body:has(#email-2:target) .emails a[href="#email-2"],
+  body:has(#email-3:target) .emails a[href="#email-3"],
+  body:has(#email-4:target) .emails a[href="#email-4"],
+  body:has(#email-5:target) .emails a[href="#email-5"],
   body:has(#user-4:target) .bar a[href="#user-4"] { color: #0A5530; border-bottom-color: #0E6B3A; }
   /* On a real phone the frame is dropped and the page fills the screen */
   @media (max-width: 520px) {
@@ -45,12 +56,25 @@
   <a class="back" href="index.html">All user stories</a>
   <a href="#user-1">User story 1</a>
   <a href="#user-2">User story 2</a>
+  <a href="#user-3">User story 3</a>
   <a href="#user-4">User story 4</a>
+</nav>
+<nav class="bar emails" aria-label="Emails">
+  <a href="#user-3">Donation, donor has a profile</a>
+  <a href="#email-2">Donation, donor has no profile</a>
+  <a href="#email-3">Monthly reminder to create a profile</a>
+  <a href="#email-4">Verify kiosk donations</a>
+  <a href="#email-5">Profile was updated</a>
 </nav>
 
 <main class="stage">
   <div class="phone" id="user-1"><iframe src="design-1.html" title="User story 1 on a phone: a donor with no children registered"></iframe></div>
   <div class="phone" id="user-2"><iframe src="design-2.html" title="User story 2 on a phone: a parent who is also a donor"></iframe></div>
+  <div class="phone email" id="user-3"><iframe src="email-donation-account.html" title="Email on a phone: Donation, donor has a profile" loading="lazy"></iframe></div>
+  <div class="phone email" id="email-2"><iframe src="email-donation.html" title="Email on a phone: Donation, donor has no profile" loading="lazy"></iframe></div>
+  <div class="phone email" id="email-3"><iframe src="email-reminder.html" title="Email on a phone: Monthly reminder to create a profile" loading="lazy"></iframe></div>
+  <div class="phone email" id="email-4"><iframe src="email-verification.html" title="Email on a phone: Verify kiosk donations" loading="lazy"></iframe></div>
+  <div class="phone email" id="email-5"><iframe src="email-profile-update.html" title="Email on a phone: Profile was updated" loading="lazy"></iframe></div>
   <div class="phone" id="user-4"><iframe src="sign-in.html" title="User story 4 on a phone: signing in and creating an account"></iframe></div>
 </main>
 
