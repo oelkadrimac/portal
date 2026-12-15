@@ -836,6 +836,7 @@
   body:has(#requested-documents:target, #requested-documents :target) .menu a[href="#requested-documents"],
   body:has(#direct-withdrawal:target, #direct-withdrawal :target) .menu a[href="#direct-withdrawal"],
   body:not(:has(.page:target, .page :target)) .menu a[href="#home"] { background: var(--green-tint); color: var(--green-dark); font-weight: 700; }
+  @media (max-width: 480px) { html { scrollbar-width: none; } }
 </style>
 </head>
 <body>

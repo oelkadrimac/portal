@@ -11,6 +11,7 @@
   emails.html and story 4 opens account.html; each of those shows its pages in
   tabs (the email-*.html files, and sign-in.html, sign-up.html and
   sign-up-not-found.html). All of these files must sit beside this file.
+  Stories 1, 2 and 4 also show the page on a phone; that opens phone.html.
   Plain HTML and CSS, no script.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +35,17 @@
   .label strong { font-size: 18px; line-height: 24px; font-weight: 800; }
   .label span { font-size: 15px; line-height: 22px; color: #56635B; }
   .choice:hover .label strong { color: #0A5530; }
+  /* The same page on a phone, in front of the square's bottom right corner.
+     It is its own link and opens phone.html. */
+  .story { position: relative; }
+  .story .choice .label { padding-right: 130px; }
+  .on-phone { position: absolute; top: 112px; right: 14px; color: #0A5530; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .mini { position: relative; display: block; width: 126px; height: 262px; border: 5px solid #16211B; border-radius: 20px; background: #F5F6F3; overflow: hidden; box-shadow: 0 12px 30px rgba(22, 33, 27, 0.22); transition: transform 0.2s ease; }
+  .mini iframe { position: absolute; top: 0; left: 0; width: 390px; height: 850px; border: 0; transform: scale(0.29744); transform-origin: 0 0; pointer-events: none; }
+  .on-phone-label { font-size: 15px; line-height: 22px; font-weight: 700; }
+  .on-phone:hover .mini { transform: translateY(-3px); }
+  .on-phone:hover .on-phone-label { text-decoration: underline; text-underline-offset: 3px; }
+  .on-phone:focus-visible { outline: 2px solid #0E6B3A; outline-offset: 4px; border-radius: 20px; }
   /* Emails are narrower pages, so they are drawn at 720px and shrunk less */
   .mail { --scale: 0.5; }
   .mail .snip iframe { width: 720px; height: 720px; }
@@ -43,8 +55,12 @@
     .lead { margin-bottom: 24px; }
     .choice { --size: 300px; --scale: 0.234375; }
     .mail { --scale: 0.416667; }
+    .on-phone { top: 92px; right: 10px; }
+    .mini { width: 106px; height: 222px; border-width: 4px; border-radius: 17px; }
+    .mini iframe { transform: scale(0.25128); }
+    .story .choice .label { padding-right: 106px; }
   }
-  @media (prefers-reduced-motion: reduce) { .snip { transition: none; } .choice:hover .snip { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .snip, .mini { transition: none; } .choice:hover .snip, .on-phone:hover .mini { transform: none; } }
 </style>
 </head>
 <body>
@@ -54,22 +70,31 @@
 <p class="lead">Pick one to open the design for that person.</p>
 
 <div class="choices">
-  <a class="choice" href="design-1.html">
-    <span class="snip"><iframe sandbox="" src="design-1.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
-    <span class="label"><strong>User story 1</strong><span>A donor with no children registered</span></span>
-  </a>
-  <a class="choice" href="design-2.html">
-    <span class="snip"><iframe sandbox="" src="design-2.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
-    <span class="label"><strong>User story 2</strong><span>A parent who is also a donor</span></span>
-  </a>
+  <div class="story">
+    <a class="choice" href="design-1.html">
+      <span class="snip"><iframe sandbox="" src="design-1.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
+      <span class="label"><strong>User story 1</strong><span>A donor with no children registered</span></span>
+    </a>
+    <a class="on-phone" href="phone.html#user-1" aria-label="User story 1 on a phone"><span class="mini"><iframe sandbox="" src="design-1.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span><span class="on-phone-label">Phone view</span></a>
+  </div>
+  <div class="story">
+    <a class="choice" href="design-2.html">
+      <span class="snip"><iframe sandbox="" src="design-2.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
+      <span class="label"><strong>User story 2</strong><span>A parent who is also a donor</span></span>
+    </a>
+    <a class="on-phone" href="phone.html#user-2" aria-label="User story 2 on a phone"><span class="mini"><iframe sandbox="" src="design-2.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span><span class="on-phone-label">Phone view</span></a>
+  </div>
   <a class="choice mail" href="emails.html">
     <span class="snip"><iframe sandbox="" src="email-donation-account.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
     <span class="label"><strong>User story 3</strong><span>The emails a donor receives</span></span>
   </a>
-  <a class="choice" href="account.html">
-    <span class="snip"><iframe sandbox="" src="sign-up.html#donations" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
-    <span class="label"><strong>User story 4</strong><span>Signing in and creating an account</span></span>
-  </a>
+  <div class="story">
+    <a class="choice" href="account.html">
+      <span class="snip"><iframe sandbox="" src="sign-up.html#donations" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span>
+      <span class="label"><strong>User story 4</strong><span>Signing in and creating an account</span></span>
+    </a>
+    <a class="on-phone" href="phone.html#user-4" aria-label="User story 4 on a phone"><span class="mini"><iframe sandbox="" src="sign-in.html" title="" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></span><span class="on-phone-label">Phone view</span></a>
+  </div>
 </div>
 
 </body>
