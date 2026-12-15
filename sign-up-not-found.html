@@ -71,6 +71,9 @@
   .lead strong { color: var(--ink); font-weight: 700; }
   .card { margin-top: 24px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .grid.split { grid-template-columns: 2fr 1fr; }
+  .grid + .grid { margin-top: 16px; }
   .stack { display: flex; flex-direction: column; gap: 16px; }
   .wide { grid-column: 1 / -1; }
   .f { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -87,6 +90,7 @@
   .f input.code { height: 56px; font-size: 24px; font-weight: 700; letter-spacing: 0.4em; text-align: center; }
   .part { margin: 24px 0 4px; padding-top: 20px; border-top: 1px solid var(--line-soft); }
   .part h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
+  .part h2 span { margin-left: 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
   .part p { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
   .part + .grid { margin-top: 16px; }
   .next { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
@@ -99,7 +103,26 @@
   .below { margin-top: 20px; font-size: 14px; line-height: 22px; color: var(--muted); text-align: center; }
   .below a { font-weight: 700; }
 
+  /* Step 3 is the longest: on a computer everything is drawn tighter so the
+     whole form fits on one screen with no scrolling */
+  @media (min-width: 641px) {
+    body:has(#details:target) .shell { padding: 16px; }
+    body:has(#details:target) .main { gap: 20px; padding: 28px 64px 28px; }
+    body:has(#details:target) .logo { width: 200px; }
+    #details .card { margin-top: 16px; }
+    #details .grid { gap: 12px 16px; }
+    #details .grid + .grid { margin-top: 12px; }
+    #details .f { gap: 4px; }
+    #details .f input, #details .f select { height: 44px; }
+    #details .part { margin: 16px 0 0; padding-top: 14px; }
+    #details .part + .grid { margin-top: 10px; }
+    #details .next { margin-top: 18px; }
+    #details .go { height: 46px; }
+  }
+
   /* Step 4: donations found under this email */
+  .why { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #FFF7E8; color: #4A3A16; font-size: 14px; line-height: 20px; }
+  .why strong { display: block; font-weight: 800; color: var(--ink); }
   .found { list-style: none; margin: 0; padding: 0; }
   .found li { padding: 16px 0; border-top: 1px solid var(--line-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; }
   .found li:first-child { padding-top: 0; border-top: 0; }
@@ -152,7 +175,8 @@
     .next { flex-direction: column; align-items: stretch; text-align: center; }
   }
   @media (max-width: 520px) {
-    .grid { grid-template-columns: 1fr; }
+    .grid, .grid.three, .grid.split { grid-template-columns: 1fr; }
+    .part h2 span { display: block; margin-left: 0; }
     .last4 input { width: 104px; }
   }
 </style>
@@ -202,22 +226,23 @@
 <main class="step" id="details">
   <p class="count">Step 3 of 4</p>
   <h1>Tell us who you are</h1>
-  <p class="lead">Your email is confirmed. We need a few details so your tax receipts are made out correctly.</p>
+  <p class="lead">We need a few details so your tax receipts are made out correctly.</p>
 
   <div class="card">
-    <div class="grid">
+    <div class="grid three">
       <div class="f"><label for="first">First name</label><input id="first" type="text" autocomplete="given-name"></div>
       <div class="f"><label for="last">Last name</label><input id="last" type="text" autocomplete="family-name"></div>
-      <div class="f wide"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel"><small>Only used if there is a problem with a donation.</small></div>
+      <div class="f"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel"></div>
     </div>
 
     <div class="part">
-      <h2>Mailing address</h2>
-      <p>This is the name and address that will appear on your tax receipts.</p>
+      <h2>Mailing address <span>as it will appear on your tax receipts</span></h2>
+    </div>
+    <div class="grid split">
+      <div class="f"><label for="street">Street address</label><input id="street" type="text" autocomplete="address-line1"></div>
+      <div class="f"><label for="unit">Apt or unit <span>(optional)</span></label><input id="unit" type="text" autocomplete="address-line2"></div>
     </div>
     <div class="grid">
-      <div class="f wide"><label for="street">Street address</label><input id="street" type="text" autocomplete="address-line1"></div>
-      <div class="f wide"><label for="unit">Apartment or unit <span>(optional)</span></label><input id="unit" type="text" autocomplete="address-line2"></div>
       <div class="f"><label for="city">City</label><input id="city" type="text" autocomplete="address-level2"></div>
       <div class="f"><label for="province">Province</label>
         <select id="province" autocomplete="address-level1">
@@ -239,22 +264,22 @@
 <main class="step" id="donations">
   <p class="count">Step 4 of 4</p>
   <h1>We found 2 donations made with your email</h1>
-  <p class="lead">To add one to your account, enter the last 4 digits of the card or wallet you paid with. Leave it blank if it is not yours.</p>
+  <p class="lead">To add one to your account, enter the last 4 digits of the card you used to donate. Leave it blank if it is not yours.</p>
+  <p class="why"><strong>Why we ask</strong>These donations were made at a MAC kiosk. Matching the card confirms the donation is yours, so it can be added to your tax receipt.</p>
 
   <div class="card">
     <ul class="found">
       <li>
         <div class="what"><strong>$75 to MAC Rahma Mosque</strong><span>Kiosk, Nov 7, 2026</span><span class="added"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Will be added to your account</span></div>
-        <div class="last4"><label for="d1">Last 4 digits</label><input id="d1" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" autocomplete="off"></div>
+        <div class="last4"><label for="d1">Last 4 digits of your card</label><input id="d1" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="****" autocomplete="off"></div>
       </li>
       <li>
         <div class="what"><strong>$60 to MAC National</strong><span>Kiosk, Sep 12, 2026</span><span class="added"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Will be added to your account</span></div>
-        <div class="last4"><label for="d2">Last 4 digits</label><input id="d2" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" autocomplete="off"></div>
+        <div class="last4"><label for="d2">Last 4 digits of your card</label><input id="d2" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="****" autocomplete="off"></div>
       </li>
     </ul>
   </div>
   <p class="calm">Paid with your phone? Open your wallet app and look at that card's details for its last 4 digits; they can differ from the number on the plastic card.</p>
-  <p class="calm">You have not been charged for anything listed here. If one is not yours, someone most likely typed an email close to yours at a kiosk.</p>
 
   <div class="next">
     <a class="go" href="design-1.html">Add to my account</a>

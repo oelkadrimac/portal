@@ -718,7 +718,13 @@
   .vcard table { min-width: 0; }
   .vcard :is(th, td) { white-space: nowrap; }
   .vcard .answer { text-align: right; }
-  .vcard td.answer input { position: absolute; opacity: 0; pointer-events: none; }
+  .vcard td.answer input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+  /* A donation is confirmed with the last 4 digits of the card; Confirm wakes up once four digits are typed */
+  .vcard .l4 { width: 84px; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.2em; text-align: center; color: var(--ink); }
+  .vcard .l4::placeholder { color: #B9C1B8; font-weight: 500; }
+  .vcard .l4:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+  .vcard .ask:has(.l4:invalid) .yes { opacity: 0.4; pointer-events: none; }
+  .vcard .ask .l4 + .yes { margin-left: -6px; }
   .vcard .ask { display: inline-flex; }
   .vcard .ask label { height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; }
   .vcard .ask { align-items: center; gap: 14px; }
@@ -747,6 +753,8 @@
     .vcard tbody td.src::before { content: "·"; margin-right: 6px; }
     .vcard tbody td.answer { grid-area: 3 / 1 / 4 / 4; margin-top: 10px; }
     .vcard .ask label { height: 36px; padding: 0 14px; font-size: 14px; }
+    .vcard .l4 { height: 36px; }
+    .vcard tbody td.answer::before { content: "Last 4 digits of your card"; display: block; margin-bottom: 6px; font-size: 13px; line-height: 18px; font-weight: 700; }
   }
   .answers table { min-width: 0; }
   @media (max-width: 640px) {
@@ -1470,7 +1478,7 @@
       <div class="card-head">
         <h2>Waiting for your answer</h2>
       </div>
-      <p class="why">When someone donates at a kiosk, the donation is matched to an account by the email typed on the screen. A typing mistake can send it to the wrong person, so the first time a card is used we check with you before adding the donation to your record and your tax receipt. You have not been charged for anything listed here. If you don't recognize a donation, someone most likely typed an email close to yours, and we will simply take it off your account.</p>
+      <p class="why">These donations were made at a MAC kiosk with your email. We want to make sure they came from you so we can add them to your account. Please enter the last 4 digits of the card you donated with. If a donation is not yours, choose Remove.</p>
       <div class="scroll">
         <table>
           <thead>
@@ -1480,12 +1488,12 @@
               <th scope="col">Source</th>
               <th scope="col" class="amount">Donation amount</th>
               <th scope="col" class="date">Date</th>
-              <th scope="col" class="answer">Is it yours?</th>
+              <th scope="col" class="answer">Last 4 digits of your card</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td class="id">369562</td><th scope="row">MAC Rahma Mosque</th><td class="src">Kiosk</td><td class="amount">$75</td><td class="date">Nov 7, 2026</td><td class="answer"><input type="radio" name="v369562" id="y369562"><input type="radio" name="v369562" id="n369562"><div class="ask"><label class="yes" for="y369562">Yes, it's mine</label><label class="no" for="n369562">I don't recognize this</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">No problem, it's off your account</span></td></tr>
-            <tr><td class="id">361735</td><th scope="row">MAC National</th><td class="src">Kiosk</td><td class="amount">$60</td><td class="date">Sep 12, 2026</td><td class="answer"><input type="radio" name="v361735" id="y361735"><input type="radio" name="v361735" id="n361735"><div class="ask"><label class="yes" for="y361735">Yes, it's mine</label><label class="no" for="n361735">I don't recognize this</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">No problem, it's off your account</span></td></tr>
+            <tr><td class="id">369562</td><th scope="row">MAC Rahma Mosque</th><td class="src">Kiosk</td><td class="amount">$75</td><td class="date">Nov 7, 2026</td><td class="answer"><input type="radio" name="v369562" id="y369562"><input type="radio" name="v369562" id="n369562"><div class="ask"><label class="no" for="n369562">Remove</label><input class="l4" id="c369562" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="****" autocomplete="off" required aria-label="Last 4 digits of the card you used to donate"><label class="yes" for="y369562">Confirm</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">No problem, it's off your account</span></td></tr>
+            <tr><td class="id">361735</td><th scope="row">MAC National</th><td class="src">Kiosk</td><td class="amount">$60</td><td class="date">Sep 12, 2026</td><td class="answer"><input type="radio" name="v361735" id="y361735"><input type="radio" name="v361735" id="n361735"><div class="ask"><label class="no" for="n361735">Remove</label><input class="l4" id="c361735" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="****" autocomplete="off" required aria-label="Last 4 digits of the card you used to donate"><label class="yes" for="y361735">Confirm</label></div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Confirmed as yours</span><span class="rejected">No problem, it's off your account</span></td></tr>
           </tbody>
         </table>
       </div>
