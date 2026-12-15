@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signing in | MAC Portal designs</title>
+<!--
+  User story 4: signing in and creating an account, one tab per case.
+  Each tab shows one of the pages that sit beside this file (sign-in.html,
+  sign-up.html, sign-up-not-found.html). The tabs are radio buttons styled as
+  tabs, so the page needs no script.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; background: #F5F6F3; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #16211B; }
+  /* The radios stay reachable by keyboard but are not drawn */
+  .pick { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .bar { flex: none; background: #FFFFFF; border-bottom: 1px solid #E2E6E1; padding: 16px 28px 0; }
+  .top { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+  .back { font-size: 14px; line-height: 20px; font-weight: 600; color: #0A5530; text-decoration: none; }
+  .back:hover, .back:focus-visible { text-decoration: underline; }
+  h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 800; }
+  .top p { margin: 0; font-size: 14px; line-height: 20px; color: #56635B; }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; }
+  .tabs label { flex: none; padding: 10px 14px 12px; font-size: 14px; line-height: 20px; font-weight: 600; color: #56635B; white-space: nowrap; border-bottom: 3px solid transparent; cursor: pointer; }
+  .tabs label:hover { color: #16211B; }
+  .frames { flex: 1; min-height: 0; }
+  .frame { display: none; width: 100%; height: 100%; border: 0; background: #F5F6F3; }
+
+  /* Which tab is open */
+  #tab-1:checked ~ .bar label[for="tab-1"],
+  #tab-2:checked ~ .bar label[for="tab-2"],
+  #tab-3:checked ~ .bar label[for="tab-3"] { color: #0A5530; border-bottom-color: #0E6B3A; }
+  #tab-1:checked ~ .frames .f1,
+  #tab-2:checked ~ .frames .f2,
+  #tab-3:checked ~ .frames .f3 { display: block; }
+  #tab-1:focus-visible ~ .bar label[for="tab-1"],
+  #tab-2:focus-visible ~ .bar label[for="tab-2"],
+  #tab-3:focus-visible ~ .bar label[for="tab-3"] { outline: 2px solid #0E6B3A; outline-offset: -2px; }
+
+  @media (max-width: 620px) {
+    .bar { padding: 12px 16px 0; }
+    .top { gap: 4px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<input class="pick" type="radio" name="tab" id="tab-1" checked>
+<input class="pick" type="radio" name="tab" id="tab-2">
+<input class="pick" type="radio" name="tab" id="tab-3">
+
+<header class="bar">
+  <div class="top">
+    <a class="back" href="index.html">All user stories</a>
+    <h1>User story 4: Signing in</h1>
+    <p>Signing in, and creating an account for the first time.</p>
+  </div>
+  <div class="tabs">
+    <label for="tab-1">Sign in</label>
+    <label for="tab-2">New donor, email is in our system</label>
+    <label for="tab-3">New donor, email is not in our system</label>
+  </div>
+</header>
+
+<main class="frames">
+  <iframe class="frame f1" src="sign-in.html" title="Sign in page"></iframe>
+  <iframe class="frame f2" src="sign-up.html" title="Creating an account: a new donor whose email is in our system" loading="lazy"></iframe>
+  <iframe class="frame f3" src="sign-up-not-found.html" title="Creating an account: a new donor whose email is not in our system" loading="lazy"></iframe>
+</main>
+
+</body>
+</html>
