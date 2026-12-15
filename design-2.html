@@ -39,7 +39,6 @@
   .header-end { margin-left: auto; flex-shrink: 0; display: flex; align-items: center; gap: 12px; }
   .avatar { width: 44px; height: 44px; border-radius: 22px; background: var(--green); color: var(--white); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
   .avatar:hover { color: var(--white); }
-  /* Notifications */
   .lang-row { padding: 6px 12px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .lang-row label { font-size: 15px; font-weight: 600; color: var(--ink); }
   .lang-row select {
@@ -56,26 +55,6 @@
     .account-menu summary { padding: 0; }
     .account-menu .avatar { width: 44px; height: 44px; border-radius: 22px; }
   }
-  .bell { position: relative; }
-  .bell summary { list-style: none; position: relative; width: 44px; height: 44px; border-radius: 22px; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 0.15s ease; }
-  .bell summary::-webkit-details-marker { display: none; }
-  .bell summary:hover, .bell[open] summary { background: var(--ground); }
-  .bell summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-  .badge { position: absolute; top: 3px; right: 1px; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; border: 2px solid var(--white); background: #C8100F; color: var(--white); font-size: 11px; line-height: 16px; font-weight: 800; text-align: center; }
-  .b1 { display: none; }
-  .bell-panel { position: absolute; z-index: 20; top: 52px; right: 0; width: 320px; padding: 8px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(22, 33, 27, 0.12); display: flex; flex-direction: column; gap: 2px; animation: rise 0.18s ease both; }
-  .bell-head { padding: 8px 12px 10px; margin-bottom: 6px; border-bottom: 1px solid var(--line-soft); font-size: 14px; line-height: 20px; font-weight: 800; }
-  .note { position: relative; padding: 10px 12px 10px 30px; border-radius: 8px; color: var(--ink); display: flex; flex-direction: column; gap: 2px; }
-  .note::before { content: ""; position: absolute; left: 12px; top: 16px; width: 8px; height: 8px; border-radius: 4px; background: #C8100F; }
-  .note:hover { background: var(--head); color: var(--ink); }
-  .note strong { font-size: 15px; line-height: 20px; font-weight: 700; }
-  .note span { font-size: 13px; line-height: 18px; color: var(--muted); }
-  .caught { display: none; padding: 10px 12px 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
-  body:has(#y369562:checked, #n369562:checked) .n369562, body:has(#y361735:checked, #n361735:checked) .n361735 { display: none; }
-  body:has(#y369562:checked, #n369562:checked) .b2, body:has(#y361735:checked, #n361735:checked) .b2 { display: none; }
-  body:has(#y369562:checked, #n369562:checked) .b1, body:has(#y361735:checked, #n361735:checked) .b1 { display: block; }
-  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .b1 { display: none; }
-  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .caught { display: block; }
   tr:target { box-shadow: inset 3px 0 0 var(--green); }
 
   .account-menu { position: relative; }
@@ -433,7 +412,6 @@
   }
 
   @media (max-width: 640px) {
-    .bell-panel { width: min(320px, calc(100vw - 32px)); right: -56px; }
     .kpis { gap: 12px; }
     .kpis li { padding: 14px; border-radius: 16px; }
     .kpis .label { font-size: 13px; line-height: 18px; }
@@ -529,9 +507,6 @@
   .menu .group + ul { margin: 0 0 6px 18px; padding: 0; }
   .menu .group + ul a { font-size: 14px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .b0 { display: none; }
-  body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .b0 { display: block; }
-  body .caught { display: none; }
   .todo { background: var(--amber-bg); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
   .todo h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
   .todo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -862,21 +837,6 @@
   <div class="inner">
     <a class="logo" href="#home" aria-label="Overview"><img src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada"></a>
     <div class="header-end">
-      <details class="bell">
-        <summary aria-label="Notifications">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg>
-          <span class="badge b2">5</span><span class="badge b1">4</span><span class="badge b0">3</span>
-        </summary>
-        <div class="bell-panel">
-          <div class="bell-head">Notifications</div>
-          <a class="note n369562" href="#confirm"><strong>Confirm a $75 donation</strong><span>Kiosk at MAC Rahma Mosque, Nov 7, 2026</span></a>
-          <a class="note n361735" href="#confirm"><strong>Confirm a $60 donation</strong><span>Kiosk at MAC National, Sep 12, 2026</span></a>
-          <a class="note" href="#home"><strong>January tuition is due</strong><span>$850 for 2 children, due Jan 1, 2027</span></a>
-          <a class="note" href="#home"><strong>Upload an immunization record</strong><span>Requested for Maryam on Dec 2, 2026</span></a>
-          <a class="note" href="#home"><strong>Field trip invite for Yusuf</strong><span>Telus World of Science, Jan 22, 2027</span></a>
-          <p class="caught">Nothing needs your attention</p>
-        </div>
-      </details>
       <label class="acc-open" for="menu-toggle" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span class="avatar" aria-hidden="true">OE</span></label>
       <details class="account-menu">
         <summary aria-label="Your account, Othman Elkadri"><span class="avatar" aria-hidden="true">OE</span><span class="acc-name">Othman Elkadri</span><svg class="acc-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
