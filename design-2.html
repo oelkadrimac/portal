@@ -226,13 +226,15 @@
 
 
   /* Overview */
-  .attn { background: var(--amber-bg); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
+  .attn { background: var(--green-tint); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px; animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
   .attn h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
-  .attn ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .attn li { background: var(--white); border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-  .attn .what { display: flex; flex-direction: column; gap: 2px; }
+  .attn ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .attn li { padding: 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .attn li + li { border-top: 1px solid #CFE2D6; }
+  .attn li:last-child { padding-bottom: 0; }
+  .attn .what { flex: 1 1 0; min-width: 0; max-width: 86ch; display: flex; flex-direction: column; gap: 2px; }
   .attn .what strong { font-size: 15px; line-height: 20px; font-weight: 700; }
-  .attn .what span { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .attn .what span { font-size: 14px; line-height: 20px; color: #46544C; }
   .go-link { height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; }
   .go-link:hover { border-color: #C9CFC8; background: var(--head); color: var(--ink); }
   body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .attn .v-item, body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .attn.solo { display: none; }
@@ -683,9 +685,14 @@
     .docs tbody td.status { grid-area: 2 / 2 / 5 / 3; align-self: center; font-size: 13px; }
   }
   /* Verification */
-  .verify-link { padding: 14px 16px; border-radius: 16px; background: var(--amber-bg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.28s both; }
-  .verify-link p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; color: var(--amber-text); font-size: 14px; line-height: 20px; }
+  .verify-link { padding: 14px 16px; border-radius: 16px; background: var(--green-tint); display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.28s both; }
+  .verify-link p { display: flex; flex-direction: column; gap: 2px; max-width: 86ch; color: #46544C; font-size: 14px; line-height: 20px; }
   .verify-link strong { font-size: 16px; line-height: 22px; font-weight: 800; color: var(--ink); }
+  .verify-link .act { flex-shrink: 0; }
+  @media (max-width: 640px) {
+    .attn li, .verify-link { flex-direction: column; align-items: flex-start; }
+    .attn .what { flex: none; }
+  }
   body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .verify-link { display: none; }
   .all-done { display: none; padding: 20px; border-radius: 20px; background: var(--white); border: 1px solid var(--line); font-size: 15px; line-height: 22px; color: var(--muted); }
   .all-done strong { display: block; font-size: 18px; line-height: 24px; font-weight: 800; color: var(--ink); }
@@ -910,7 +917,7 @@
     <section class="attn" aria-labelledby="attn-title">
       <h2 id="attn-title">Needs your attention</h2>
       <ul>
-        <li class="v-item"><div class="what"><strong>2 kiosk donations to verify</strong><span>Your email was entered at a MAC kiosk. Tell us if they are yours so they count toward your tax receipt.</span></div><a class="go-link" href="#verification">Verify</a></li>
+        <li class="v-item"><div class="what"><strong>Were these kiosk donations yours?</strong><span>Your email address was entered at a MAC kiosk when these donations were made. Please confirm if they belong to you so we can ensure they are properly credited toward your tax receipt.</span></div><a class="go-link" href="#verification">Verify</a></li>
         <li><div class="what"><strong>$135 to pay</strong><span>2 unpaid invoices, due Jan 1, 2027</span></div><a class="go-link" href="#invoices">View invoices</a></li>
         <li><div class="what"><strong>2 documents needed</strong><span>Immunization record and birth certificate</span></div><a class="go-link" href="#requested-documents">Upload</a></li>
       </ul>
@@ -963,7 +970,7 @@
     </ul>
 
     <div class="verify-link">
-      <p><strong>Are these 2 kiosk donations yours?</strong><span>Your email was entered at a MAC kiosk. Tell us if they are yours so they count toward your tax receipt.</span></p>
+      <p><strong>Were these kiosk donations yours?</strong><span>Your email address was entered at a MAC kiosk when these donations were made. Please confirm if they belong to you so we can ensure they are properly credited toward your tax receipt.</span></p>
       <a class="act main" href="#verification">Verify now</a>
     </div>
 
