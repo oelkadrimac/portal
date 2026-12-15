@@ -45,7 +45,7 @@
   .main { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; gap: 36px; padding: 56px 64px 52px; background: var(--white); border: 1px solid #E8ECE7; border-radius: 28px; box-shadow: 0 24px 60px rgba(22, 33, 27, 0.07); animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .logo { display: block; width: 260px; max-width: 100%; height: auto; }
 
-  .view { display: none; width: 100%; max-width: 592px; text-align: center; scroll-margin-top: 80px; }
+  .view { display: none; width: 100%; max-width: 592px; text-align: center; scroll-margin-top: 160px; }
   .view:target { display: block; }
   body:not(:has(.view:target)) #signin { display: block; }
 
@@ -126,7 +126,7 @@
   /* Phones and small tablets: the box fills the width, everything a size down.
      Fields stay at 16px text so iPhones do not zoom in when one is tapped. */
   @media (max-width: 640px) {
-    .shell { align-items: flex-start; padding: 16px 12px 32px; }
+    .shell { padding: 16px 12px; }
     .main { gap: 26px; padding: 32px 20px 28px; border-radius: 22px; }
     .logo { width: 200px; }
     h1 { font-size: 30px; line-height: 38px; }

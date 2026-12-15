@@ -60,7 +60,7 @@
   a:hover { color: var(--green-dark); }
 
   /* One step shows at a time */
-  .step { display: none; width: 100%; max-width: 592px; scroll-margin-top: 80px; }
+  .step { display: none; width: 100%; max-width: 592px; scroll-margin-top: 160px; }
   .step.narrow { max-width: 592px; }
   .step:target { display: block; }
   body:not(:has(.step:target)) #start { display: block; }
@@ -165,7 +165,7 @@
   /* Phones and small tablets: the box fills the width, everything a size down.
      Fields use 16px text so iPhones do not zoom in when one is tapped. */
   @media (max-width: 640px) {
-    .shell { align-items: flex-start; padding: 16px 12px 32px; }
+    .shell { padding: 16px 12px; }
     .main { gap: 26px; padding: 32px 20px 28px; border-radius: 22px; }
     .logo { width: 200px; }
     h1 { font-size: 24px; line-height: 30px; }
