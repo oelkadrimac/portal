@@ -5,95 +5,219 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in | MAC Portal</title>
 <!--
-  Sign-in screen for the MAC portal.
+  Sign-in for the MAC portal. Every screen is our own page.
 
-  The real sign-in is hosted by Microsoft (Azure AD B2C). On that page we can
-  only change two things: the BACKGROUND and the LOGO. Everything inside the
-  white box (headings, fields, links, the blue button, the Microsoft and Google
-  buttons) is Microsoft's and is copied here as it is today, so this file shows
-  what the page will look like with the two changes.
+  The look: one white box in the middle of the page, with the logo and the form.
 
-  1. BACKGROUND  -> the "body" rule below (solid MAC green, no stretched logo)
-  2. LOGO        -> the <img class="logo"> (the crisp logo from macnet.ca)
+  Three screens in one file, switched with CSS only (:target), no script:
+    #signin (shown first)  Email and password.
+    #forgot                Forgot password: email with the send button inside the
+                           field, emailed code, verify.
+    #reset                 The new password.
+  "Sign up" goes to sign-up.html, the registration flow in the same look.
+  The "send code / verify code" states are hidden radio buttons.
 
   This is a mockup: the fields have no names and nothing is sent anywhere.
-  "Sign in" simply opens the design.
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-  * { box-sizing: border-box; }
-  html { height: 100%; }
-
-  /* 1. BACKGROUND: the dark green of the MAC logo and the portal buttons */
-  body {
-    margin: 0; min-height: 100%;
-    background: #0A5530;
-    display: flex; align-items: center; justify-content: center;
-    padding: 32px 16px;
-    font-family: "Segoe UI", "Segoe UI Web", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: #1B1B1B;
+  :root {
+    --green: #0E6B3A;
+    --green-dark: #0A5530;
+    --green-tint: #E8F2EC;
+    --ink: #16211B;
+    --muted: #56635B;
+    --line: #D5DBD4;
+    --line-soft: #EEF1ED;
+    --white: #FFFFFF;
   }
+  * { box-sizing: border-box; }
+  h1, h2, p { margin: 0; }
+  html { height: 100%; }
+  body { margin: 0; min-height: 100%; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--white); }
+  a { color: var(--green); }
+  a:hover { color: var(--green-dark); }
 
-  /* Microsoft's box, as it is today */
-  .box { width: 100%; max-width: 470px; background: #FFFFFF; border: 0; border-radius: 4px; padding: 44px 44px 40px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22); }
+  /* One white box in the middle of the page: the logo, then the form */
+  .shell { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 32px 16px; background: radial-gradient(ellipse 70% 60% at 50% 42%, #F7F8F6 0%, #ECEEEA 62%, #E1E5DF 100%); }
+  .main { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; gap: 36px; padding: 56px 64px 52px; background: var(--white); border: 1px solid #E8ECE7; border-radius: 28px; box-shadow: 0 24px 60px rgba(22, 33, 27, 0.07); animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .logo { display: block; width: 260px; max-width: 100%; height: auto; }
 
-  /* 2. LOGO */
-  .logo { display: block; width: 320px; max-width: 100%; height: auto; margin: 0 auto 28px; }
+  .view { display: none; width: 100%; max-width: 592px; text-align: center; scroll-margin-top: 80px; }
+  .view:target { display: block; }
+  body:not(:has(.view:target)) #signin { display: block; }
 
-  h2 { margin: 0 0 14px; font-size: 20px; line-height: 26px; font-weight: 600; }
-  .field { display: block; width: 100%; height: 50px; margin: 0 0 12px; padding: 0 20px; border: 1px solid #1B1B1B; border-radius: 4px; background: #FFFFFF; font: inherit; font-size: 14px; color: #1B1B1B; }
-  .field::placeholder { color: #5E5E5E; opacity: 1; }
-  .field:focus-visible, .social:focus-visible, .signin:focus-visible, a:focus-visible { outline: 2px solid #2872DD; outline-offset: 2px; }
-  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 4px 0 26px; font-size: 14px; line-height: 20px; }
-  .keep { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
-  .keep input { width: 14px; height: 14px; margin: 0; }
-  a { color: #2872DD; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .signin { display: block; width: 240px; max-width: 100%; height: 40px; border: 0; border-radius: 4px; background: #2872DD; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 6px 18px rgba(40, 114, 221, 0.18); }
-  .signin:hover { background: #1F5FC0; }
-  .signup { margin: 8px 0 0; font-size: 14px; line-height: 20px; }
-  .signup a { margin-left: 12px; }
-  .social-title { margin-top: 62px; }
-  .social { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 45px; margin: 0 0 10px; border: 1px solid #1B1B1B; border-radius: 4px; background: #FFFFFF; font: inherit; font-size: 16px; color: #1B1B1B; cursor: pointer; }
-  .social:hover { background: #F6F6F6; }
-  .social svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); }
-  .social:last-child { margin-bottom: 0; }
+  .back { display: inline-block; margin-bottom: 20px; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  h1 { font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em; }
+  .lead { margin-top: 10px; font-size: 17px; line-height: 26px; color: var(--muted); text-wrap: balance; }
+  form { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; text-align: left; }
+  .f { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .f label { font-size: 15px; line-height: 22px; font-weight: 700; }
+  .f input { width: 100%; height: 56px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); font: inherit; font-size: 16px; font-weight: 500; color: var(--ink); }
+  .f input::placeholder { color: #8B958E; font-weight: 400; opacity: 1; }
+  .f input:hover { border-color: #B9C1B8; }
+  .f input:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+  .f small { font-size: 13px; line-height: 18px; color: var(--muted); }
+  .opts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 15px; line-height: 22px; }
+  .opts a { font-weight: 700; text-decoration: none; }
+  .opts a:hover { text-decoration: underline; }
+  .keep { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; }
+  .keep input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
 
+  .go { all: unset; box-sizing: border-box; width: 100%; height: 56px; border-radius: 14px; background: var(--green); color: var(--white); font-size: 16px; font-weight: 800; text-align: center; line-height: 56px; cursor: pointer; text-decoration: none; display: block; }
+  .go:hover { background: var(--green-dark); color: var(--white); }
+  .quiet { height: 44px; padding: 0 16px; border: 1px solid var(--green); border-radius: 12px; background: var(--white); color: var(--green); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; align-self: flex-start; }
+  .quiet:hover { background: var(--green-tint); }
+  .text { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .text:hover { color: var(--green-dark); }
+  .go:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .below { margin-top: 28px; font-size: 15px; line-height: 22px; color: var(--muted); text-align: center; }
+  .below a { font-weight: 700; text-decoration: none; }
+  .below a:hover { text-decoration: underline; }
+  .ends { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+  /* Email check: three states of the same block, picked by hidden radios */
+  .pick { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .check { display: flex; flex-direction: column; gap: 12px; }
+  .w { display: none; flex-direction: column; gap: 12px; }
+  .pick.a:checked ~ .check .wa, .pick.b:checked ~ .check .wb, .pick.c:checked ~ .check .wc { display: flex; }
+  /* The send button sits inside the email field, on its right edge */
+  .join { position: relative; }
+  .join input { padding-right: 216px; }
+  .inside { position: absolute; top: 7px; right: 7px; bottom: 7px; padding: 0 16px; border-radius: 10px; background: var(--green); color: var(--white); font-size: 14px; font-weight: 700; white-space: nowrap; display: none; align-items: center; justify-content: center; cursor: pointer; transition: background-color 0.2s ease; }
+  .inside:hover { background: var(--green-dark); }
+  .pick.a:checked ~ .check .ia, .pick.b:checked ~ .check .ib { display: inline-flex; }
+  .pick.b:checked ~ .check .join input { padding-right: 130px; }
+  .pick.c:checked ~ .check .join input { padding-right: 16px; }
+  .note { padding: 12px 14px; border-radius: 12px; background: var(--green-tint); font-size: 14px; line-height: 20px; color: var(--ink); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .done { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 14px; border-radius: 12px; background: var(--green-tint); font-size: 14px; line-height: 20px; font-weight: 700; color: var(--green-dark); }
+  .done span { display: inline-flex; align-items: center; gap: 8px; }
+  .code { letter-spacing: 0.3em; font-weight: 700; }
+
+
+  /* Motion: the box, the logo and then each part of the form rise into place one
+     after another. All of it is switched off for people who ask their device
+     for less motion. */
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-14px) scale(0.96); } to { opacity: 1; transform: none; } }
+  .logo { animation: drop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
+  .view > :not(form), .view form > :not(.pick) { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .view > :nth-child(1) { animation-delay: 0.2s; }
+  .view > :nth-child(2) { animation-delay: 0.27s; }
+  .view > :nth-child(3) { animation-delay: 0.34s; }
+  .view form > :nth-child(1) { animation-delay: 0.36s; }
+  .view form > :nth-child(2) { animation-delay: 0.43s; }
+  .view form > :nth-child(3) { animation-delay: 0.5s; }
+  .view form > :nth-child(4) { animation-delay: 0.57s; }
+  .view form > :nth-child(n+5) { animation-delay: 0.64s; }
+  .view > form ~ * { animation-delay: 0.72s; }
+  .f input, .f select { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .f input:focus-visible, .f select:focus-visible { box-shadow: 0 0 0 5px rgba(14, 107, 58, 0.12); }
+  .go { transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+  .go:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(14, 107, 58, 0.28); }
+  .go:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  /* Phones and small tablets: the box fills the width, everything a size down.
+     Fields stay at 16px text so iPhones do not zoom in when one is tapped. */
+  @media (max-width: 640px) {
+    .shell { align-items: flex-start; padding: 16px 12px 32px; }
+    .main { gap: 26px; padding: 32px 20px 28px; border-radius: 22px; }
+    .logo { width: 200px; }
+    h1 { font-size: 30px; line-height: 38px; }
+    .lead { font-size: 16px; line-height: 24px; }
+    form { margin-top: 26px; gap: 18px; }
+    .f input { height: 52px; }
+    .go { height: 52px; line-height: 52px; }
+    .opts { font-size: 14px; }
+  }
+  /* Too narrow for a button inside the email field: it drops underneath */
   @media (max-width: 520px) {
-    body { align-items: flex-start; padding: 16px; }
-    .box { padding: 28px 20px 24px; }
-    .logo { width: 260px; margin-bottom: 22px; }
-    .signin { width: 100%; height: 44px; }
-    .social-title { margin-top: 40px; }
+    .join input, .pick.b:checked ~ .check .join input { padding-right: 16px; }
+    .inside { position: static; height: 48px; margin-top: 10px; }
+    .pick.a:checked ~ .check .ia, .pick.b:checked ~ .check .ib { display: flex; }
   }
 </style>
 </head>
 <body>
 
-<main class="box">
-  <img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
+<div class="shell">
 
-  <form action="design-2.html" method="get" autocomplete="off">
-    <h2>Sign in with your email address</h2>
-    <input class="field" type="email" placeholder="Email Address" aria-label="Email Address">
-    <input class="field" type="password" placeholder="Password" aria-label="Password">
-    <div class="row">
-      <a href="#">Forgot your password?</a>
-      <label class="keep"><input type="checkbox"> Keep me signed in</label>
-    </div>
-    <button class="signin" type="submit">Sign in</button>
-    <p class="signup">Don't have an account?<a href="sign-up.html">Sign up now</a></p>
-  </form>
+  
 
-  <h2 class="social-title">Sign in with your social account</h2>
-  <button class="social" type="button">
-    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="0" y="0" width="14" height="14" fill="#F25022"/><rect x="16" y="0" width="14" height="14" fill="#7FBA00"/><rect x="0" y="16" width="14" height="14" fill="#00A4EF"/><rect x="16" y="16" width="14" height="14" fill="#FFB900"/></svg>
-    Microsoft
-  </button>
-  <button class="social" type="button">
-    <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-.580 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.480-1.450-.760-2.990-.760-4.590s.270-3.140.760-4.590l-7.980-6.190C.920 16.460 0 20.120 0 24c0 3.880.920 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>
-    Google
-  </button>
-</main>
+  <div class="main">
+    <img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
+
+    <!-- SIGN IN -->
+    <main class="view" id="signin">
+      <h1>Welcome back</h1>
+      <p class="lead">Sign in to access your donations and MAC school registration.</p>
+
+      <form action="design-2.html" method="get" autocomplete="off">
+        <div class="f"><label for="in-email">Email</label><input id="in-email" type="email" placeholder="Enter your email" autocomplete="email"></div>
+        <div class="f"><label for="in-pass">Password</label><input id="in-pass" type="password" placeholder="Enter your password" autocomplete="current-password"></div>
+        <div class="opts">
+          <label class="keep"><input type="checkbox"> Remember me</label>
+          <a href="#forgot">Forgot password</a>
+        </div>
+        <button class="go" type="submit">Sign in</button>
+      </form>
+
+      <p class="below">Don't have an account? <a href="sign-up.html">Sign up</a></p>
+    </main>
+
+    <!-- FORGOT PASSWORD, part 1: confirm the email -->
+    <main class="view" id="forgot">
+      <a class="back" href="#signin">Back to sign in</a>
+      <h1>Reset your password</h1>
+      <p class="lead">Enter the email for your account and we will send it a code.</p>
+
+      <form autocomplete="off">
+        <input class="pick a" type="radio" name="fp" id="fp-a" checked>
+        <input class="pick b" type="radio" name="fp" id="fp-b">
+        <input class="pick c" type="radio" name="fp" id="fp-c">
+
+        <div class="check">
+          <div class="f"><label for="fp-email">Email</label><div class="join"><input id="fp-email" type="email" placeholder="Enter your email" autocomplete="email"><label class="inside ia" for="fp-b">Send verification code</label><label class="inside ib" for="fp-b">Send again</label></div></div>
+          <div class="w wb">
+            <p class="note">We sent a code to your email. Enter it below.</p>
+            <div class="f"><label for="fp-code">Verification code</label><input class="code" id="fp-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+            <div class="row"><label class="quiet" for="fp-c">Verify code</label></div>
+          </div>
+          <div class="w wc">
+            <p class="done"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Email confirmed</span><label class="text" for="fp-a">Change email</label></p>
+          </div>
+        </div>
+
+        <div class="ends">
+          <a class="go" href="#reset">Continue</a>
+          <a class="text" href="#signin">Cancel</a>
+        </div>
+      </form>
+    </main>
+
+    <!-- FORGOT PASSWORD, part 2: the new password -->
+    <main class="view" id="reset">
+      <a class="back" href="#signin">Back to sign in</a>
+      <h1>Choose a new password</h1>
+
+      <form autocomplete="off">
+        <div class="f"><label for="rs-pass">New password</label><input id="rs-pass" type="password" autocomplete="new-password"><small>At least 8 characters.</small></div>
+        <div class="f"><label for="rs-pass2">Confirm new password</label><input id="rs-pass2" type="password" autocomplete="new-password"></div>
+        <div class="ends">
+          <a class="go" href="#signin">Continue</a>
+          <a class="text" href="#signin">Cancel</a>
+        </div>
+      </form>
+    </main>
+
+  </div>
+</div>
 
 </body>
 </html>

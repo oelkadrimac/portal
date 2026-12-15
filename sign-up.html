@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create your account | MAC Portal</title>
 <!--
-  How a new donor creates an account. Every step is OUR OWN page: the
-  Microsoft (Azure AD B2C) sign-up page is not used for registration any more.
+  How a new donor creates an account. Every step is our own page, in the same
+  look as sign-in.html: one white box in the middle of the page, with the
+  logo and the step.
 
   Four steps in one file, switched with CSS only (:target), no script:
 
@@ -14,9 +15,10 @@
   2. #code                 The 6-digit code we emailed, to prove the email is theirs.
   3. #details              Name, phone and mailing address, asked once, with
                            the reason. No side menu, no photo, no gender.
-  4. #donations            Donations already made with this email are offered
-                           to the donor to add to the account. Only shown when
-                           there are any.
+  4. #donations            Donations already made with this email are listed.
+                           To add one, the donor enters the last 4 digits of
+                           the card or wallet used; blank means it is left off.
+                           Only shown when there are any.
      #none                 Step 4 when there are none: the account is ready,
                            and the donor can add another email to search.
 
@@ -41,29 +43,34 @@
   }
   * { box-sizing: border-box; }
   h1, h2, p { margin: 0; }
-  body { margin: 0; min-height: 100vh; background: var(--ground); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px 56px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); }
+  html { height: 100%; }
+  body { margin: 0; min-height: 100%; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--white); }
+
+  /* One white box in the middle of the page: the logo, then the step */
+  .shell { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 32px 16px; background: radial-gradient(ellipse 70% 60% at 50% 42%, #F7F8F6 0%, #ECEEEA 62%, #E1E5DF 100%); }
+  .main { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; gap: 36px; padding: 56px 64px 52px; background: var(--white); border: 1px solid #E8ECE7; border-radius: 28px; box-shadow: 0 24px 60px rgba(22, 33, 27, 0.07); animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .logo { display: block; width: 260px; max-width: 100%; height: auto; }
   a { color: var(--green); }
   a:hover { color: var(--green-dark); }
 
   /* One step shows at a time */
-  .step { display: none; width: 100%; max-width: 640px; }
-  .step.narrow { max-width: 460px; }
+  .step { display: none; width: 100%; max-width: 592px; scroll-margin-top: 80px; }
+  .step.narrow { max-width: 592px; }
   .step:target { display: block; }
   body:not(:has(.step:target)) #start { display: block; }
 
-  .logo { display: block; width: 200px; height: auto; margin: 0 auto 32px; }
   .count { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--green); }
   h1 { margin-top: 4px; font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -0.01em; }
   .lead { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--muted); }
   .lead strong { color: var(--ink); font-weight: 700; }
-  .card { margin-top: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .card { margin-top: 24px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .stack { display: flex; flex-direction: column; gap: 16px; }
   .wide { grid-column: 1 / -1; }
   .f { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .f label { font-size: 14px; line-height: 20px; font-weight: 700; }
   .f label span { font-weight: 500; color: var(--muted); }
-  .f input, .f select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); }
+  .f input, .f select { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); }
   .f input:hover, .f select:hover { border-color: #C9CFC8; }
   .f input:focus-visible, .f select:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
   .f small { font-size: 13px; line-height: 18px; color: var(--muted); }
@@ -77,7 +84,7 @@
   .part p { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
   .part + .grid { margin-top: 16px; }
   .next { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-  .go { height: 46px; padding: 0 22px; border-radius: 10px; background: var(--green); color: var(--white); font-size: 15px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .go { height: 48px; padding: 0 22px; border-radius: 12px; background: var(--green); color: var(--white); font-size: 15px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
   .go:hover { background: var(--green-dark); color: var(--white); }
   .narrow .go { width: 100%; }
   .go:focus-visible, .later:focus-visible, .below a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
@@ -88,41 +95,72 @@
 
   /* Step 4: donations found under this email */
   .found { list-style: none; margin: 0; padding: 0; }
-  .found li { padding: 16px 0; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .found li { padding: 16px 0; border-top: 1px solid var(--line-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; }
   .found li:first-child { padding-top: 0; border-top: 0; }
   .found li:last-child { padding-bottom: 0; }
-  .found input { position: absolute; opacity: 0; pointer-events: none; }
-  .what { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .what { min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
   .what strong { font-size: 16px; line-height: 22px; font-weight: 800; color: var(--ink); }
-  .ask { display: flex; align-items: center; gap: 14px; }
-  .ask label { cursor: pointer; font-size: 14px; }
-  .ask .yes { height: 36px; padding: 0 14px; border-radius: 10px; background: var(--green); color: var(--white); font-weight: 700; display: inline-flex; align-items: center; }
-  .ask .yes:hover { background: var(--green-dark); }
-  .ask .no { font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-  .ask .no:hover { color: var(--ink); }
-  .found input:focus-visible ~ .ask { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 10px; }
-  .ok, .off { display: none; align-items: center; gap: 6px; height: 36px; font-size: 14px; font-weight: 700; }
-  .ok { color: var(--green); }
-  .off { color: var(--muted); }
-  .found li:has(input:checked) .ask { display: none; }
-  .found li:has(input[id^="y"]:checked) .ok { display: inline-flex; }
-  .found li:has(input[id^="n"]:checked) .off { display: inline-flex; }
+  /* The donor proves a donation is theirs with the last 4 digits of the card or wallet */
+  .last4 { flex: none; display: flex; flex-direction: column; gap: 4px; }
+  .last4 label { font-size: 13px; line-height: 18px; font-weight: 700; }
+  .last4 input { width: 116px; height: 46px; padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font: inherit; font-size: 18px; font-weight: 700; letter-spacing: 0.3em; text-align: center; color: var(--ink); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .last4 input::placeholder { color: #B9C1B8; font-weight: 500; }
+  .last4 input:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; box-shadow: 0 0 0 5px rgba(14, 107, 58, 0.12); }
+  .added { display: none; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--green); }
+  /* Shown once four digits are typed */
+  .found li:has(input:valid:not(:placeholder-shown)) .added { display: inline-flex; }
+  .found li:has(input:valid:not(:placeholder-shown)) .last4 input { border-color: var(--green); }
   .calm { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--muted); }
 
-  @media (max-width: 520px) {
-    body { padding: 24px 16px 40px; }
+
+  /* Motion: the box, the logo and then each part of the form rise into place one
+     after another. All of it is switched off for people who ask their device
+     for less motion. */
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-14px) scale(0.96); } to { opacity: 1; transform: none; } }
+  .logo { animation: drop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
+  .step > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .step > :nth-child(1) { animation-delay: 0.2s; }
+  .step > :nth-child(2) { animation-delay: 0.27s; }
+  .step > :nth-child(3) { animation-delay: 0.34s; }
+  .step > :nth-child(4) { animation-delay: 0.42s; }
+  .step > :nth-child(n+5) { animation-delay: 0.5s; }
+  .f input, .f select { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .f input:focus-visible, .f select:focus-visible { box-shadow: 0 0 0 5px rgba(14, 107, 58, 0.12); }
+  .go { transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+  .go:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(14, 107, 58, 0.28); }
+  .go:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  /* Phones and small tablets: the box fills the width, everything a size down.
+     Fields use 16px text so iPhones do not zoom in when one is tapped. */
+  @media (max-width: 640px) {
+    .shell { align-items: flex-start; padding: 16px 12px 32px; }
+    .main { gap: 26px; padding: 32px 20px 28px; border-radius: 22px; }
+    .logo { width: 200px; }
     h1 { font-size: 24px; line-height: 30px; }
-    .card { padding: 18px; border-radius: 16px; }
-    .grid { grid-template-columns: 1fr; }
+    .lead { font-size: 15px; line-height: 22px; }
+    .f input, .f select { font-size: 16px; }
     .go { width: 100%; }
+    .next { flex-direction: column; align-items: stretch; text-align: center; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    .last4 input { width: 104px; }
   }
 </style>
 </head>
 <body>
 
+<div class="shell">
+
+<div class="main">
+<img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
+
+
 <!-- STEP 1: email and password -->
 <main class="step narrow" id="start">
-  <img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
   <p class="count">Step 1 of 4</p>
   <h1>Create your account</h1>
   <p class="lead">See your donations and download your tax receipts in one place.</p>
@@ -141,7 +179,6 @@
 
 <!-- STEP 2: the code we emailed -->
 <main class="step narrow" id="code">
-  <img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
   <p class="count">Step 2 of 4</p>
   <h1>Check your email</h1>
   <p class="lead">We sent a 6-digit code to <strong>othman@example.com</strong>. Enter it here to confirm the email is yours.</p>
@@ -157,7 +194,6 @@
 
 <!-- STEP 3: the details that go on the tax receipt -->
 <main class="step" id="details">
-  <img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
   <p class="count">Step 3 of 4</p>
   <h1>Tell us who you are</h1>
   <p class="lead">Your email is confirmed. We need a few details so your tax receipts are made out correctly.</p>
@@ -195,33 +231,27 @@
 
 <!-- STEP 4: shown only when donations were already made with this email -->
 <main class="step" id="donations">
-  <img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
   <p class="count">Step 4 of 4</p>
   <h1>We found 2 donations made with your email</h1>
-  <p class="lead">Add the ones that are yours so they count toward your tax receipt.</p>
+  <p class="lead">To add one to your account, enter the last 4 digits of the card or wallet you paid with. Leave it blank if it is not yours.</p>
 
   <div class="card">
     <ul class="found">
       <li>
-        <div class="what"><strong>$75 to MAC Rahma Mosque</strong><span>Kiosk, Nov 7, 2026</span></div>
-        <input type="radio" name="v1" id="y1"><input type="radio" name="v1" id="n1">
-        <div class="ask"><label class="no" for="n1">I don't recognize this</label><label class="yes" for="y1">Yes, it's mine</label></div>
-        <span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Added to your account</span>
-        <span class="off">No problem, we left it off</span>
+        <div class="what"><strong>$75 to MAC Rahma Mosque</strong><span>Kiosk, Nov 7, 2026</span><span class="added"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Will be added to your account</span></div>
+        <div class="last4"><label for="d1">Last 4 digits</label><input id="d1" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" autocomplete="off"></div>
       </li>
       <li>
-        <div class="what"><strong>$60 to MAC National</strong><span>Kiosk, Sep 12, 2026</span></div>
-        <input type="radio" name="v2" id="y2"><input type="radio" name="v2" id="n2">
-        <div class="ask"><label class="no" for="n2">I don't recognize this</label><label class="yes" for="y2">Yes, it's mine</label></div>
-        <span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Added to your account</span>
-        <span class="off">No problem, we left it off</span>
+        <div class="what"><strong>$60 to MAC National</strong><span>Kiosk, Sep 12, 2026</span><span class="added"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Will be added to your account</span></div>
+        <div class="last4"><label for="d2">Last 4 digits</label><input id="d2" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" autocomplete="off"></div>
       </li>
     </ul>
   </div>
-  <p class="calm">You have not been charged for anything listed here. If you don't recognize a donation, someone most likely typed an email close to yours at a kiosk.</p>
+  <p class="calm">Paid with your phone? Open your wallet app and look at that card's details for its last 4 digits; they can differ from the number on the plastic card.</p>
+  <p class="calm">You have not been charged for anything listed here. If one is not yours, someone most likely typed an email close to yours at a kiosk.</p>
 
   <div class="next">
-    <a class="go" href="design-1.html">Go to my account</a>
+    <a class="go" href="design-1.html">Add to my account</a>
     <a class="later" href="design-1.html">I'll do this later</a>
   </div>
 </main>
@@ -229,7 +259,6 @@
 <!-- STEP 4, other case: no donations were made with this email (open sign-up.html#none).
      Not an error: the account is made anyway and the donor can add another email. -->
 <main class="step" id="none">
-  <img class="logo" src="https://www.macnet.ca/wp-content/uploads/2020/12/mac-logo350-2.png" alt="Muslim Association of Canada">
   <p class="count">Step 4 of 4</p>
   <h1>Your account is ready</h1>
   <p class="lead">We did not find any donations made with <strong>othman@example.com</strong> yet. Anything you give with this email from now on will show up in your account.</p>
@@ -251,6 +280,9 @@
     <a class="later" href="design-1.html">Skip and go to my account</a>
   </div>
 </main>
+
+</div>
+</div>
 
 </body>
 </html>
