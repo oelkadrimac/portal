@@ -227,10 +227,10 @@
 
   /* Overview */
   .attn { background: var(--green-tint); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px; animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
-  .attn h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
   .attn ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .attn li { padding: 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; }
   .attn li + li { border-top: 1px solid #CFE2D6; }
+  .attn li:first-child { padding-top: 0; }
   .attn li:last-child { padding-bottom: 0; }
   .attn .what { flex: 1 1 0; min-width: 0; max-width: 86ch; display: flex; flex-direction: column; gap: 2px; }
   .attn .what strong { font-size: 15px; line-height: 20px; font-weight: 700; }
@@ -699,6 +699,7 @@
   .vcard { max-height: 4000px; overflow: hidden; scroll-margin-top: 100vh; }
   body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .vcard { animation: fold 0.45s ease 1.4s forwards; }
   .vcard .why { margin: 0 20px 18px; padding: 14px 16px; border-radius: 12px; background: var(--amber-bg); color: var(--amber-text); font-size: 14px; line-height: 20px; }
+  .vcard .why p + p { margin-top: 8px; }
   .vcard table { min-width: 0; }
   .vcard :is(th, td) { white-space: nowrap; }
   .vcard .answer { text-align: right; }
@@ -905,8 +906,7 @@
       <li><span class="label">Last donation, Dec 5</span><span class="figure">$100</span></li>
     </ul>
 
-    <section class="attn solo" aria-labelledby="attn-title">
-      <h2 id="attn-title">Needs your attention</h2>
+    <section class="attn solo" aria-label="Things to do">
       <ul>
         <li class="v-item"><div class="what"><strong>Were these kiosk donations yours?</strong><span>Your email address was entered at a MAC kiosk when these donations were made. Please confirm if they belong to you so we can ensure they are properly credited toward your tax receipt.</span></div><a class="go-link" href="#verification">Verify</a></li>
       </ul>
@@ -1449,9 +1449,12 @@
 
     <section class="card recent vcard" id="confirm">
       <div class="card-head">
-        <h2>Waiting for your answer</h2>
+        <h2>Verify Your Donations</h2>
       </div>
-      <p class="why">These donations were made at a MAC kiosk with your email. We want to make sure they came from you so we can add them to your account. Please enter the last 4 digits of the card you donated with. If a donation is not yours, choose Remove.</p>
+      <div class="why">
+        <p>The following donations were made at a MAC kiosk using your email address. To ensure they are correctly linked to your account and reflected in your donation history, please verify each donation using the last four digits of the card used.</p>
+        <p>If any donation doesn't look right, simply select <strong>Remove</strong>.</p>
+      </div>
       <div class="scroll">
         <table>
           <thead>

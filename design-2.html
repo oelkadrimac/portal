@@ -227,10 +227,10 @@
 
   /* Overview */
   .attn { background: var(--green-tint); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px; animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
-  .attn h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
   .attn ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .attn li { padding: 14px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; }
   .attn li + li { border-top: 1px solid #CFE2D6; }
+  .attn li:first-child { padding-top: 0; }
   .attn li:last-child { padding-bottom: 0; }
   .attn .what { flex: 1 1 0; min-width: 0; max-width: 86ch; display: flex; flex-direction: column; gap: 2px; }
   .attn .what strong { font-size: 15px; line-height: 20px; font-weight: 700; }
@@ -258,7 +258,7 @@
     .acts tbody tr { padding-right: 40px !important; }
     .acts tbody tr::after { content: ""; position: absolute; right: 20px; top: 50%; width: 7px; height: 7px; border-right: 2px solid #A9B1AB; border-top: 2px solid #A9B1AB; transform: translateY(-50%) rotate(45deg); }
   }
-  .acts .card-head > a { font-size: 14px; font-weight: 700; }
+  .acts .card-head > a, .home-kids .card-head > a { font-size: 14px; font-weight: 700; }
   .acts.giving-only .type { display: none; }
   .acts td.ref, .acts td.for { color: var(--muted); }
   .acts td.ref { font-variant-numeric: tabular-nums; }
@@ -700,6 +700,7 @@
   .vcard { max-height: 4000px; overflow: hidden; scroll-margin-top: 100vh; }
   body:has(#y369562:checked, #n369562:checked):has(#y361735:checked, #n361735:checked) .vcard { animation: fold 0.45s ease 1.4s forwards; }
   .vcard .why { margin: 0 20px 18px; padding: 14px 16px; border-radius: 12px; background: var(--amber-bg); color: var(--amber-text); font-size: 14px; line-height: 20px; }
+  .vcard .why p + p { margin-top: 8px; }
   .vcard table { min-width: 0; }
   .vcard :is(th, td) { white-space: nowrap; }
   .vcard .answer { text-align: right; }
@@ -907,26 +908,24 @@
       <p>An overview of your MAC account.</p>
     </div>
 
-    <ul class="kpis" aria-label="Your account at a glance">
+    <ul class="kpis three" aria-label="Your account at a glance">
       <li><span class="label">Total donated in 2026</span><span class="figure">$1,240</span></li>
       <li><span class="label">You give each month</span><span class="figure">$50</span></li>
-      <li><span class="label">Invoices due Jan 1</span><span class="figure">$135</span></li>
-      <li><span class="label">Applications in review</span><span class="figure">2</span></li>
+      <li><span class="label">Invoices to pay</span><span class="figure">$135</span></li>
     </ul>
 
-    <section class="attn" aria-labelledby="attn-title">
-      <h2 id="attn-title">Needs your attention</h2>
+    <section class="attn" aria-label="Things to do">
       <ul>
         <li class="v-item"><div class="what"><strong>Were these kiosk donations yours?</strong><span>Your email address was entered at a MAC kiosk when these donations were made. Please confirm if they belong to you so we can ensure they are properly credited toward your tax receipt.</span></div><a class="go-link" href="#verification">Verify</a></li>
-        <li><div class="what"><strong>$135 to pay</strong><span>2 unpaid invoices, due Jan 1, 2027</span></div><a class="go-link" href="#invoices">View invoices</a></li>
-        <li><div class="what"><strong>2 documents needed</strong><span>Immunization record and birth certificate</span></div><a class="go-link" href="#requested-documents">Upload</a></li>
+        <li><div class="what"><strong>Pending invoices to pay</strong><span>You have unpaid invoices for your children's programs. Please pay them by the due date.</span></div><a class="go-link" href="#invoices">View invoices</a></li>
+        <li><div class="what"><strong>Documents needed</strong><span>We need a few documents to finish reviewing your children's applications. Please upload them when you can.</span></div><a class="go-link" href="#requested-documents">Upload</a></li>
       </ul>
     </section>
 
-    <section class="card recent acts">
+    <section class="card recent acts giving-only">
       <div class="card-head">
-        <h2>Recent activity</h2>
-        
+        <h2>Recent donations</h2>
+        <a href="#donations">View donations</a>
       </div>
       <div class="scroll">
         <table>
@@ -936,24 +935,30 @@
               <th scope="col" class="ref">Reference</th>
               <th scope="col" class="type">Type</th>
               <th scope="col" style="width: 34%">Details</th>
-              <th scope="col" class="for">Related to</th>
+              <th scope="col" class="for">Campaign</th>
               <th scope="col" class="amount">Amount</th>
               <th scope="col" class="go"><span class="sr">Open</span></th>
             </tr>
           </thead>
           <tbody>
             <tr><td class="when">Dec 5, 2026</td><td class="ref">372849</td><td class="type">Donation</td><th scope="row"><a class="row-link" href="#donations">MAC National</a><span class="more">Online</span></th><td class="for">General donation</td><td class="amount">$100</td><td class="go"><a class="go-link" href="#donations" aria-label="View donation, MAC National">View</a></td></tr>
-            <tr><td class="when">Dec 3, 2026</td><td class="ref">5012</td><td class="type">Application</td><th scope="row"><a class="row-link" href="#applications">MAC Islamic School, Grade 5</a></th><td class="for">Yusuf Elkadri</td><td class="amount"><span class="none">&ndash;</span></td><td class="go"><a class="go-link" href="#applications" aria-label="View application, MAC Islamic School, Grade 5">View</a></td></tr>
-            <tr><td class="when">Dec 3, 2026</td><td class="ref">5013</td><td class="type">Application</td><th scope="row"><a class="row-link" href="#applications">MAC Islamic School, Grade 2</a></th><td class="for">Maryam Elkadri</td><td class="amount"><span class="none">&ndash;</span></td><td class="go"><a class="go-link" href="#applications" aria-label="View application, MAC Islamic School, Grade 2">View</a></td></tr>
-            <tr><td class="when">Dec 2, 2026</td><td class="ref">802</td><td class="type">Document</td><th scope="row"><a class="row-link" href="#requested-documents">Immunization record</a></th><td class="for">Maryam Elkadri</td><td class="amount"><span class="none">&ndash;</span></td><td class="go"><a class="go-link" href="#requested-documents" aria-label="View document, Immunization record">View</a></td></tr>
-            <tr><td class="when">Dec 2, 2026</td><td class="ref">801</td><td class="type">Document</td><th scope="row"><a class="row-link" href="#requested-documents">Birth certificate</a></th><td class="for">Yusuf Elkadri</td><td class="amount"><span class="none">&ndash;</span></td><td class="go"><a class="go-link" href="#requested-documents" aria-label="View document, Birth certificate">View</a></td></tr>
             <tr><td class="when">Dec 1, 2026</td><td class="ref">372311</td><td class="type">Donation</td><th scope="row"><a class="row-link" href="#donations">MAC Islamic Centre Edmonton</a><span class="more">Online</span></th><td class="for">Centre operations</td><td class="amount">$50</td><td class="go"><a class="go-link" href="#donations" aria-label="View donation, MAC Islamic Centre Edmonton">View</a></td></tr>
-            <tr><td class="when">Dec 1, 2026</td><td class="ref">48214</td><td class="type">Invoice</td><th scope="row"><a class="row-link" href="#invoices">MAC Raheeq Institute - Programs</a><span class="more">Application fee</span></th><td class="for">Maryam Elkadri</td><td class="amount">$150</td><td class="go"><a class="go-link" href="#invoices" aria-label="View invoice, MAC Raheeq Institute - Programs">View</a></td></tr>
             <tr><td class="when">Nov 18, 2026</td><td class="ref">370904</td><td class="type">Donation</td><th scope="row"><a class="row-link" href="#donations">Zakat House of Canada</a><span class="more">Interac e-Transfer</span></th><td class="for">Zakat</td><td class="amount">$250</td><td class="go"><a class="go-link" href="#donations" aria-label="View donation, Zakat House of Canada">View</a></td></tr>
             <tr><td class="when">Nov 7, 2026</td><td class="ref">369562</td><td class="type">Donation</td><th scope="row"><a class="row-link" href="#verification">MAC Rahma Mosque</a><span class="more">Kiosk</span></th><td class="for">Friday collection</td><td class="amount">$75</td><td class="go"><a class="go-link" href="#verification" aria-label="View donation, MAC Rahma Mosque">View</a></td></tr>
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section class="card home-kids">
+      <div class="card-head">
+        <h2>Your children</h2>
+        <a href="#children">View children</a>
+      </div>
+      <ul class="kids">
+        <li><div class="who"><span class="initial" aria-hidden="true">Y</span><div><strong>Yusuf Elkadri</strong><span class="where">Born Mar 14, 2017</span></div></div><a class="go-link" href="#children" aria-label="View profile, Yusuf Elkadri">View profile</a></li>
+        <li><div class="who"><span class="initial" aria-hidden="true">M</span><div><strong>Maryam Elkadri</strong><span class="where">Born Aug 2, 2020</span></div></div><a class="go-link" href="#children" aria-label="View profile, Maryam Elkadri">View profile</a></li>
+      </ul>
     </section>
   </div>
   <div class="primary page" id="donations">
@@ -1463,9 +1468,12 @@
 
     <section class="card recent vcard" id="confirm">
       <div class="card-head">
-        <h2>Waiting for your answer</h2>
+        <h2>Verify Your Donations</h2>
       </div>
-      <p class="why">These donations were made at a MAC kiosk with your email. We want to make sure they came from you so we can add them to your account. Please enter the last 4 digits of the card you donated with. If a donation is not yours, choose Remove.</p>
+      <div class="why">
+        <p>The following donations were made at a MAC kiosk using your email address. To ensure they are correctly linked to your account and reflected in your donation history, please verify each donation using the last four digits of the card used.</p>
+        <p>If any donation doesn't look right, simply select <strong>Remove</strong>.</p>
+      </div>
       <div class="scroll">
         <table>
           <thead>
